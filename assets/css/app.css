@@ -1,0 +1,85 @@
+/* Global */
+:root {
+  --brand: #6ea8fe; /* pastel-ish blue accent */
+  --bg: #f4f6f9;
+  --pastel-blue: #EAF4FF;
+  --pastel-blue-border: #D9EAFF;
+  --pastel-green: #EAF8EF;
+  --pastel-green-border: #D7F1DF;
+  --pastel-red: #FFECEF;
+  --pastel-red-border: #FFD9DF;
+  --pastel-active: #E7F0FF;
+}
+
+html, body {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography scale: bump base size for medium→large look */
+html { font-size: 150%; } /* 18px base (16 * 1.125) */
+body { line-height: 1.6; }
+
+/* Optional fine-tuning on small screens */
+@media (max-width: 420px) {
+  html { font-size: 106.25%; } /* ~17px for tight phones */
+}
+
+/* Sidebar */
+.sidebar {
+  min-height: 100vh;
+  background: #1f2937; /* slate-800 */
+  color: #e5e7eb; /* gray-200 */
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+.sidebar h4 { color: #ffffff; }
+.sidebar a {
+  color: #cfd2d6;
+  text-decoration: none;
+  padding: 10px 14px;
+  display: block;
+  border-radius: 8px;
+  transition: background .2s, color .2s, transform .1s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateX(2px); }
+.sidebar a.active { background: var(--pastel-active); color: #0d6efd; }
+
+/* Content wrapper */
+.content { padding: 24px; }
+
+/* Hero section */
+.hero {
+  position: relative;
+  border-radius: 16px;
+  padding: 32px 28px;
+  background: var(--pastel-blue);
+  border: 1px solid var(--pastel-blue-border);
+  overflow: hidden;
+}
+.hero .badge { background: #d9eaff; color: #0b5ed7; }
+/* No gradient shine in pastel mode */
+.hero .shine { display: none; }
+
+/* Stat cards */
+.stat-card.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.stat-card.card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.1); }
+.stat-card .display-5, .stat-card .display-4 { font-weight: 700; }
+
+/* Pastel helpers (flat) */
+.bg-pastel-blue { background: var(--pastel-blue); border: 1px solid var(--pastel-blue-border); }
+.bg-pastel-green { background: var(--pastel-green); border: 1px solid var(--pastel-green-border); }
+.bg-pastel-red { background: var(--pastel-red); border: 1px solid var(--pastel-red-border); }
+
+/* Fade-in */
+.fade-in-up { opacity: 0; transform: translateY(8px); transition: all .5s ease; }
+.fade-in-up.appear { opacity: 1; transform: translateY(0); }
+
+/* Footer tweaks */
+.footer-muted { color: #6c757d; font-size: .925rem; }
