@@ -11,75 +11,117 @@ $rata_err = $koneksi->query("SELECT AVG(error_rate) FROM riwayat")->fetchColumn(
 $danger = $koneksi->query("SELECT COUNT(*) FROM riwayat WHERE keputusan = 'Tambah Server'")->fetchColumn();
 ?>
 
-<div class="hero mb-4 fade-in-up">
-    <span class="badge rounded-pill mb-2"><i class="bi bi-activity me-1"></i> Live Insight</span>
-    <h3 class="mb-1">📊 Dashboard Monitoring</h3>
-    <p class="text-muted mb-3">Ringkasan aktivitas sistem pakar untuk auto-scaling hari ini.</p>
-    <div>
-        <a href="simulasi.php" class="btn btn-primary btn-sm me-2" data-bs-toggle="tooltip" data-bs-title="Mulai simulasi baru">
-            <i class="bi bi-cpu me-1"></i> Simulasi Baru
+<div class="hero mb-4">
+    <span class="badge rounded-pill mb-3"><i class="bi bi-activity me-2"></i> Live Monitoring</span>
+    <h3 class="mb-2">Dashboard Auto-Scaling</h3>
+    <p class="mb-4">Monitor performa server real-time dan dapatkan rekomendasi intelligent untuk scaling otomatis</p>
+    <div class="d-flex gap-2">
+        <a href="simulasi.php" class="btn btn-primary d-inline-flex align-items-center">
+            <i class="bi bi-plus-circle me-2"></i> Mulai Simulasi
         </a>
-        <a href="riwayat.php" class="btn btn-outline-secondary btn-sm" data-bs-toggle="tooltip" data-bs-title="Lihat riwayat perhitungan">
-            <i class="bi bi-table me-1"></i> Riwayat
+        <a href="riwayat.php" class="btn btn-outline-secondary d-inline-flex align-items-center">
+            <i class="bi bi-clock-history me-2"></i> Lihat Riwayat
         </a>
     </div>
-    
   </div>
+
+<!-- Penjelasan Aplikasi -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm fade-in-up" style="transition-delay:.2s">
+            <div class="card-body">
+                <div class="d-flex align-items-start">
+                    <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                        <i class="bi bi-info-circle-fill text-primary fs-3"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-cpu-fill text-primary me-2"></i>Tentang Aplikasi Auto-Scaling
+                        </h5>
+                        <p class="card-text text-muted mb-3">
+                            Aplikasi ini merupakan <strong>Sistem Pakar Auto-Scaling</strong> yang menggunakan metode <strong>Fuzzy Tsukamoto</strong> 
+                            untuk memberikan rekomendasi penambahan atau pengurangan server secara otomatis berdasarkan kondisi beban sistem.
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-2"><i class="bi bi-gear-fill me-2"></i>Parameter Input</h6>
+                                <ul class="small mb-0">
+                                    <li><strong>CPU Usage (%)</strong> - Persentase penggunaan CPU server</li>
+                                    <li><strong>RAM Usage (%)</strong> - Persentase penggunaan memori RAM</li>
+                                    <li><strong>Request/Second</strong> - Jumlah permintaan per detik</li>
+                                    <li><strong>Response Time (ms)</strong> - Waktu respons rata-rata</li>
+                                    <li><strong>Error Rate (%)</strong> - Persentase tingkat error sistem</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-success mb-2"><i class="bi bi-check-circle-fill me-2"></i>Keputusan Sistem</h6>
+                                <ul class="small mb-0">
+                                    <li><strong class="text-success">Kurangi Server</strong> - Beban sistem rendah, efisiensi optimal</li>
+                                    <li><strong class="text-warning">Pertahankan</strong> - Beban sistem stabil, tidak perlu perubahan</li>
+                                    <li><strong class="text-danger">Tambah Server</strong> - Beban sistem tinggi, perlu scale-up</li>
+                                </ul>
+                                <div class="mt-2 p-2 bg-light rounded">
+                                    <small class="text-muted">
+                                        <i class="bi bi-lightbulb-fill text-warning me-1"></i>
+                                        <strong>Metode Fuzzy Tsukamoto</strong> menggunakan inferensi fuzzy dengan fungsi keanggotaan 
+                                        monoton untuk menghasilkan nilai crisp sebagai dasar keputusan.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="row g-3">
     <div class="col-12 col-md-3">
-        <div class="card stat-card bg-pastel-blue text-dark mb-2 fade-in-up">
+        <div class="card stat-card stat-blue fade-in-up">
             <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h6 class="mb-0">Total Simulasi</h6>
-                    <i class="bi bi-speedometer2 fs-4 opacity-75"></i>
+                    <i class="bi bi-speedometer2 fs-3"></i>
                 </div>
-                <div class="mt-2">
-                    <div class="display-5"><?= $total ?></div>
-                    <div class="small opacity-75">Kali perhitungan</div>
-                </div>
+                <div class="display-5 mb-2"><?= $total ?></div>
+                <div class="small">Perhitungan tersimpan</div>
             </div>
         </div>
     </div>
     <div class="col-12 col-md-3">
-        <div class="card stat-card bg-pastel-green text-dark mb-2 fade-in-up" style="transition-delay:.05s">
+        <div class="card stat-card stat-green fade-in-up">
             <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h6 class="mb-0">Avg CPU</h6>
-                    <i class="bi bi-cpu fs-4 opacity-75"></i>
+                    <i class="bi bi-cpu fs-3"></i>
                 </div>
-                <div class="mt-2">
-                    <div class="display-5"><?= number_format($rata_cpu, 0) ?>%</div>
-                    <div class="small opacity-75">Beban rata-rata</div>
-                </div>
+                <div class="display-5 mb-2"><?= number_format($rata_cpu, 0) ?>%</div>
+                <div class="small">Penggunaan rata-rata</div>
             </div>
         </div>
     </div>
     <div class="col-12 col-md-3">
-        <div class="card stat-card bg-pastel-blue text-dark mb-2 fade-in-up" style="transition-delay:.1s">
+        <div class="card stat-card stat-yellow fade-in-up">
             <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h6 class="mb-0">Avg RT</h6>
-                    <i class="bi bi-clock-history fs-4 opacity-75"></i>
+                    <i class="bi bi-clock-history fs-3"></i>
                 </div>
-                <div class="mt-2">
-                    <div class="display-5"><?= number_format($rata_rt, 0) ?>ms</div>
-                    <div class="small opacity-75">Response time</div>
-                </div>
+                <div class="display-5 mb-2"><?= number_format($rata_rt, 0) ?>ms</div>
+                <div class="small">Response time</div>
             </div>
         </div>
     </div>
     <div class="col-12 col-md-3">
-        <div class="card stat-card bg-pastel-red text-dark mb-2 fade-in-up" style="transition-delay:.15s">
+        <div class="card stat-card stat-red fade-in-up">
             <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h6 class="mb-0">Avg Error</h6>
-                    <i class="bi bi-exclamation-triangle fs-4 opacity-75"></i>
+                    <i class="bi bi-exclamation-triangle fs-3"></i>
                 </div>
-                <div class="mt-2">
-                    <div class="display-5"><?= number_format($rata_err, 1) ?>%</div>
-                    <div class="small opacity-75">Error rate</div>
-                </div>
+                <div class="display-5 mb-2"><?= number_format($rata_err, 1) ?>%</div>
+                <div class="small">Tingkat kesalahan</div>
             </div>
         </div>
     </div>
@@ -87,17 +129,17 @@ $danger = $koneksi->query("SELECT COUNT(*) FROM riwayat WHERE keputusan = 'Tamba
 
 <div class="row g-3 mt-2">
     <div class="col-12">
-        <div class="card stat-card bg-pastel-red text-dark mb-2 fade-in-up">
+        <div class="card stat-card stat-purple fade-in-up">
             <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <h6 class="mb-0">Status Bahaya</h6>
-                        <div class="mt-1">
-                            <div class="display-5 d-inline"><?= $danger ?></div>
-                            <span class="small opacity-75 ms-2">kali rekomendasi tambah server</span>
+                        <h6 class="mb-2">Alert Kritis</h6>
+                        <div class="d-flex align-items-baseline">
+                            <div class="display-5 me-3"><?= $danger ?></div>
+                            <span class="small">rekomendasi penambahan server</span>
                         </div>
                     </div>
-                    <i class="bi bi-shield-exclamation fs-1 opacity-75"></i>
+                    <i class="bi bi-shield-exclamation fs-1"></i>
                 </div>
             </div>
         </div>

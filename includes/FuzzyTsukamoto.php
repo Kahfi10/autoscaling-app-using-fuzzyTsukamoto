@@ -1,5 +1,15 @@
 <?php
 class FuzzyTsukamoto {
+    // Bobot untuk setiap variabel (total = 1.0)
+    // Dapat disesuaikan berdasarkan prioritas bisnis
+    private $weights = [
+        'cpu' => 0.25,          // 25% - Penggunaan CPU
+        'ram' => 0.20,          // 20% - Penggunaan RAM
+        'request' => 0.25,      // 25% - Traffic/Request
+        'response_time' => 0.20, // 20% - Waktu Respons
+        'error_rate' => 0.10    // 10% - Tingkat Error
+    ];
+
     // Fungsi Keanggotaan Dasar (monoton untuk LOW/HIGH)
     private function turun($x, $a, $b) {
         if ($x <= $a) return 1.0;
@@ -26,6 +36,34 @@ class FuzzyTsukamoto {
         return $x;
     }
 
+    // Weighted AND operation - mempertimbangkan bobot
+    private function weightedMin($values, $weights) {
+        $weighted_sum = 0;
+        $weight_sum = 0;
+        foreach ($values as $key => $value) {
+            $weight = $weights[$key] ?? 0.2;
+            $weighted_sum += $value * $weight;
+            $weight_sum += $weight;
+        }
+        return $weight_sum > 0 ? $weighted_sum / $weight_sum : 0;
+    }
+
+    // Agregasi menggunakan weighted geometric mean untuk menghindari bias
+    private function aggregateMetrics($metrics) {
+        $product = 1.0;
+        $weight_sum = 0;
+        
+        foreach ($metrics as $key => $value) {
+            $weight = $this->weights[$key] ?? 0.2;
+            // Tambahkan epsilon untuk menghindari log(0)
+            $safe_value = max(0.001, min(1.0, $value));
+            $product *= pow($safe_value, $weight);
+            $weight_sum += $weight;
+        }
+        
+        return $product;
+    }
+
     public function hitung($cpu, $ram, $req, $response_time = 0, $error_rate = 0) {
         // Normalisasi dasar
         $cpu = $this->clamp((float)$cpu, 0, 100);
@@ -35,7 +73,6 @@ class FuzzyTsukamoto {
         $error_rate = $this->clamp((float)$error_rate, 0, 100);
 
         // 1. Fuzzifikasi (LOW, MEDIUM, HIGH)
-        // Parameter dapat disetel sesuai karakteristik sistem produksi
         // CPU (%)
         $cpu_low  = $this->turun($cpu, 35, 60);
         $cpu_med  = $this->segitiga($cpu, 45, 62, 80);
@@ -57,116 +94,132 @@ class FuzzyTsukamoto {
         $rt_high = $this->naik($response_time, 1200, 2500);
 
         // Error Rate (%)
-        $err_low  = $this->turun($error_rate, 1, 5);
-        $err_med  = $this->segitiga($error_rate, 3, 8, 15);
-        $err_high = $this->naik($error_rate, 10, 20);
+        $err_low  = $this->turun($error_rate, 1, 3);
+        $err_med  = $this->segitiga($error_rate, 2, 5, 8);
+        $err_high = $this->naik($error_rate, 6, 12);
 
-        // Error Rate (%)
-        $err_low  = $this->turun($error_rate, 1, 5);
-        $err_med  = $this->segitiga($error_rate, 3, 8, 15);
-        $err_high = $this->naik($error_rate, 10, 20);
+        // 2. Hitung skor agregat untuk setiap level (LOW, MED, HIGH)
+        // Menggunakan weighted aggregation untuk menghindari dominasi satu variabel
+        $low_score = $this->aggregateMetrics([
+            'cpu' => $cpu_low,
+            'ram' => $ram_low,
+            'request' => $req_low,
+            'response_time' => $rt_low,
+            'error_rate' => $err_low
+        ]);
 
-        // 2. Inferensi (Rule Base Diperluas untuk 5 Variabel)
+        $med_score = $this->aggregateMetrics([
+            'cpu' => $cpu_med,
+            'ram' => $ram_med,
+            'request' => $req_med,
+            'response_time' => $rt_med,
+            'error_rate' => $err_med
+        ]);
+
+        $high_score = $this->aggregateMetrics([
+            'cpu' => $cpu_high,
+            'ram' => $ram_high,
+            'request' => $req_high,
+            'response_time' => $rt_high,
+            'error_rate' => $err_high
+        ]);
+
+        // 3. Inferensi dengan Rule Base yang lebih seimbang
         $rules = [];
-        $AND = fn($a,$b) => min($a,$b);
-        $OR  = fn($a,$b) => max($a,$b);
-        $MIN3 = fn($a,$b,$c) => min($a,$b,$c);
-        $MIN4 = fn($a,$b,$c,$d) => min($a,$b,$c,$d);
 
-        // === TIER 1: Kondisi Sangat Aman (0-1 server) ===
-        // R1: Semua metrik rendah -> 0 server
-        $a1 = $MIN4($cpu_low, $ram_low, $req_low, $rt_low) * (1 + $err_low * 0.2); 
-        $z1 = 0;
-        $rules[] = ['alpha' => min(1, $a1), 'z' => $z1];
+        // === TIER 1: Kondisi Aman (0-2 server) ===
+        // R1: Dominasi LOW - sistem sangat ringan
+        if ($low_score > 0.6) {
+            $alpha = $low_score;
+            $z = 0 + ($low_score < 0.8 ? 0.5 : 0); // 0-0.5 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Beban sangat rendah'];
+        }
 
-        // R2: Mayoritas rendah tapi response time mulai naik -> 1 server
-        $a2 = $MIN3($cpu_low, $ram_low, $req_low) * $rt_med * (1 - $err_high * 0.3);
-        $z2 = 1.0;
-        $rules[] = ['alpha' => min(1, $a2), 'z' => $z2];
+        // R2: LOW-MEDIUM transition
+        if ($low_score > 0.3 && $med_score > 0.2) {
+            $alpha = min($low_score, $med_score);
+            $z = 1.0 + ($med_score * 0.5); // 1-1.5 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Transisi rendah-sedang'];
+        }
 
-        // === TIER 2: Kondisi Moderat (2-4 server) ===
-        // R3: CPU/RAM sedang, traffic rendah, RT baik -> 2 server
-        $a3 = $AND($OR($cpu_med, $ram_med), $req_low) * $rt_low;
-        $z3 = 2.0;
-        $rules[] = ['alpha' => $a3, 'z' => $z3];
+        // === TIER 2: Kondisi Moderat (2-5 server) ===
+        // R3: Dominasi MEDIUM - beban normal
+        if ($med_score > 0.5) {
+            $alpha = $med_score;
+            $z = 2.5 + ($med_score * 1.5); // 2.5-4 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Beban normal'];
+        }
 
-        // R4: Traffic sedang, resource rendah, RT sedang -> 2.5 server
-        $a4 = $AND($req_med, $MIN3($cpu_low, $ram_low, $rt_med));
-        $z4 = 2.5;
-        $rules[] = ['alpha' => $a4, 'z' => $z4];
-
-        // R5: CPU/RAM sedang + traffic sedang -> 3.5 server
-        $a5 = $MIN3($req_med, $OR($cpu_med, $ram_med), $rt_med);
-        $z5 = 3.5;
-        $rules[] = ['alpha' => $a5, 'z' => $z5];
-
-        // R6: Error rate mulai naik -> paksa tambah 1 server
-        $a6 = $err_med * $OR($cpu_med, $ram_med);
-        $z6 = 4.0;
-        $rules[] = ['alpha' => $a6, 'z' => $z6];
+        // R4: MEDIUM dengan pengaruh HIGH
+        if ($med_score > 0.3 && $high_score > 0.2) {
+            $alpha = min($med_score, $high_score) * 1.2; // boost karena kombinasi
+            $z = 3.5 + ($high_score * 1.5); // 3.5-5 server
+            $rules[] = ['alpha' => min(1, $alpha), 'z' => $z, 'desc' => 'Transisi sedang-tinggi'];
+        }
 
         // === TIER 3: Kondisi Tinggi (5-7 server) ===
-        // R7: Response time tinggi meski resource sedang -> 5 server
-        $a7 = $AND($rt_high, $OR($cpu_med, $ram_med)) * (1 - $err_low * 0.2);
-        $z7 = 5.0;
-        $rules[] = ['alpha' => $a7, 'z' => $z7];
+        // R5: HIGH mulai dominan
+        if ($high_score > 0.4) {
+            $alpha = $high_score;
+            $z = 5.0 + ($high_score * 2); // 5-7 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Beban tinggi'];
+        }
 
-        // R8: Traffic tinggi + resource sedang -> 6 server
-        $a8 = $AND($req_high, $OR($cpu_med, $ram_med));
-        $z8 = 6.0;
-        $rules[] = ['alpha' => $a8, 'z' => $z8];
+        // === TIER 4: Kondisi Kritis (7-10 server) ===
+        // R6: Dominasi HIGH - sistem overload
+        if ($high_score > 0.7) {
+            $alpha = $high_score * 1.3; // boost untuk kondisi kritis
+            $z = 7.5 + ($high_score * 2.5); // 7.5-10 server
+            $rules[] = ['alpha' => min(1, $alpha), 'z' => $z, 'desc' => 'Beban sangat tinggi'];
+        }
 
-        // R9: CPU/RAM tinggi tapi traffic rendah -> 6.5 server
-        $a9 = $AND($OR($cpu_high, $ram_high), $req_low) * (1 + $rt_med * 0.3);
-        $z9 = 6.5;
-        $rules[] = ['alpha' => min(1, $a9), 'z' => $z9];
+        // === RULES KHUSUS: Penanganan Kondisi Spesifik ===
+        // R7: Error rate tinggi (emergency rule)
+        if ($err_high > 0.6) {
+            $alpha = $err_high * 0.8;
+            $z = 7.0 + ($err_high * 3); // 7-10 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Error rate kritis'];
+        }
 
-        // R10: Kombinasi resource tinggi + RT sedang -> 7 server
-        $a10 = $MIN3($cpu_high, $ram_high, $rt_med);
-        $z10 = 7.0;
-        $rules[] = ['alpha' => $a10, 'z' => $z10];
+        // R8: Response time sangat tinggi (performance emergency)
+        if ($rt_high > 0.7) {
+            $alpha = $rt_high * 0.7;
+            $z = 6.5 + ($rt_high * 3); // 6.5-9.5 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Response time kritis'];
+        }
 
-        // === TIER 4: Kondisi Kritis (8-10 server) ===
-        // R11: Error rate tinggi -> langsung 8 server
-        $a11 = $err_high * $OR($cpu_high, $ram_high);
-        $z11 = 8.0;
-        $rules[] = ['alpha' => $a11, 'z' => $z11];
+        // R9: Traffic spike (request tinggi tapi resource ok)
+        if ($req_high > 0.7 && $cpu_low > 0.5) {
+            $alpha = min($req_high, $cpu_low);
+            $z = 4.0 + ($req_high * 2); // 4-6 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Traffic spike'];
+        }
 
-        // R12: CPU & RAM tinggi + traffic sedang -> 8.5 server
-        $a12 = min($cpu_high, $ram_high, $req_med) * (1 + $err_med * 0.2);
-        $z12 = 8.5;
-        $rules[] = ['alpha' => min(1, $a12), 'z' => $z12];
+        // R10: Resource bottleneck (CPU/RAM tinggi tapi request rendah)
+        if (($cpu_high > 0.6 || $ram_high > 0.6) && $req_low > 0.4) {
+            $alpha = max($cpu_high, $ram_high) * 0.7;
+            $z = 5.0 + (max($cpu_high, $ram_high) * 2); // 5-7 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Resource bottleneck'];
+        }
 
-        // R13: RT tinggi + error tinggi -> 9 server
-        $a13 = $AND($rt_high, $err_high);
-        $z13 = 9.0;
-        $rules[] = ['alpha' => $a13, 'z' => $z13];
+        // 4. Defuzzifikasi dengan Weighted Average
+        if (empty($rules)) {
+            // Fallback: gunakan skor agregat langsung
+            return $low_score * 0 + $med_score * 3 + $high_score * 8;
+        }
 
-        // R14: Traffic tinggi + salah satu resource tinggi + RT tinggi -> 9.5 server
-        $a14 = $MIN3($req_high, $OR($cpu_high, $ram_high), $rt_high);
-        $z14 = 9.5;
-        $rules[] = ['alpha' => $a14, 'z' => $z14];
-
-        // R15: Semua metrik tinggi (overload total) -> 10 server
-        $a15 = $MIN4($cpu_high, $ram_high, $req_high, $rt_high) * (1 + $err_high * 0.5);
-        $z15 = 10.0;
-        $rules[] = ['alpha' => min(1, $a15), 'z' => $z15];
-
-        // === BONUS RULES: Interaksi Error Rate ===
-        // R16: Error tinggi + traffic tinggi (DOS/overload) -> 10 server
-        $a16 = $AND($err_high, $req_high);
-        $z16 = 10.0;
-        $rules[] = ['alpha' => $a16, 'z' => $z16];
-
-        // 3. Defuzzifikasi (rata-rata berbobot)
-        $atas = 0.0; $bawah = 0.0;
+        $atas = 0.0;
+        $bawah = 0.0;
         foreach ($rules as $r) {
             if ($r['alpha'] <= 0) continue;
             $atas  += ($r['alpha'] * $r['z']);
             $bawah +=  $r['alpha'];
         }
 
-        return ($bawah == 0.0) ? 0.0 : ($atas / $bawah);
+        $hasil = ($bawah == 0.0) ? 0.0 : ($atas / $bawah);
+        
+        // Clamp hasil akhir ke range yang masuk akal (0-10 server)
+        return $this->clamp($hasil, 0, 10);
     }
 }
 ?>

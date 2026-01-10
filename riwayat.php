@@ -13,50 +13,55 @@ if(isset($_GET['hapus'])) {
 $data = $koneksi->query("SELECT * FROM riwayat ORDER BY id DESC");
 ?>
 
-<h3>📂 Riwayat Perhitungan</h3>
-<p>Data tersimpan dalam database.</p>
-<hr>
+<div class="page-header">
+    <h3><i class="bi bi-database-fill text-gradient me-2"></i>Riwayat Perhitungan</h3>
+    <p>Histori lengkap dari semua simulasi yang telah dijalankan</p>
+</div>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <table class="table table-bordered table-hover">
-            <thead class="table-dark">
-                <tr>
-                    <th>Waktu</th>
-                    <th>CPU(%)</th>
-                    <th>RAM(%)</th>
-                    <th>Req/s</th>
-                    <th>RT(ms)</th>
-                    <th>Err(%)</th>
-                    <th>Hasil (Z)</th>
-                    <th>Keputusan</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php while($row = $data->fetch(PDO::FETCH_ASSOC)): ?>
-                <tr>
-                    <td><?= $row['tanggal'] ?></td>
-                    <td><?= $row['cpu'] ?>%</td>
-                    <td><?= $row['ram'] ?>%</td>
-                    <td><?= $row['req'] ?></td>
-                    <td><?= number_format($row['response_time'], 1) ?></td>
-                    <td><?= number_format($row['error_rate'], 2) ?>%</td>
-                    <td class="fw-bold"><?= number_format($row['hasil_z'], 2) ?></td>
-                    <td>
-                        <?php if($row['keputusan'] == 'Aman'): ?>
-                            <span class="badge bg-success">Aman</span>
-                        <?php else: ?>
-                            <span class="badge bg-danger">Tambah Server</span>
-                        <?php endif; ?>
-                    </td>
-                    <td>
-                        <a href="?hapus=<?= $row['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus?')">Hapus</a>
-                    </td>
-                </tr>
-                <?php endwhile; ?>
-            </tbody>
-        </table>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-clock me-1"></i> Waktu</th>
+                        <th><i class="bi bi-cpu me-1"></i> CPU</th>
+                        <th><i class="bi bi-memory me-1"></i> RAM</th>
+                        <th><i class="bi bi-arrow-repeat me-1"></i> Req/s</th>
+                        <th><i class="bi bi-speedometer me-1"></i> RT</th>
+                        <th><i class="bi bi-exclamation-triangle me-1"></i> Err</th>
+                        <th><i class="bi bi-calculator me-1"></i> Hasil</th>
+                        <th><i class="bi bi-flag me-1"></i> Status</th>
+                        <th><i class="bi bi-gear me-1"></i> Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while($row = $data->fetch(PDO::FETCH_ASSOC)): ?>
+                    <tr>
+                        <td class="fw-medium"><?= date('d/m/Y H:i', strtotime($row['tanggal'])) ?></td>
+                        <td><span class="badge bg-info bg-opacity-25 text-dark"><?= $row['cpu'] ?>%</span></td>
+                        <td><span class="badge bg-info bg-opacity-25 text-dark"><?= $row['ram'] ?>%</span></td>
+                        <td><?= number_format($row['req']) ?></td>
+                        <td><?= number_format($row['response_time'], 0) ?>ms</td>
+                        <td><?= number_format($row['error_rate'], 2) ?>%</td>
+                        <td class="fw-bold text-primary"><?= number_format($row['hasil_z'], 2) ?></td>
+                        <td>
+                            <?php if($row['keputusan'] == 'Aman'): ?>
+                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Optimal</span>
+                            <?php else: ?>
+                                <span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Scale Up</span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <a href="?hapus=<?= $row['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
