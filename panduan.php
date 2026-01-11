@@ -13,7 +13,7 @@ include 'template/sidebar.php';
     <div class="col-lg-6">
         <!-- Cara Penggunaan -->
         <div class="card border-0 shadow-sm mb-4 fade-in-up">
-            <div class="card-header bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                 <h5 class="mb-0"><i class="bi bi-download me-2"></i>Cara Penggunaan Aplikasi</h5>
             </div>
             <div class="card-body">
@@ -23,7 +23,7 @@ include 'template/sidebar.php';
                     </div>
                     <div>
                         <h6 class="fw-bold mb-2">Input Data</h6>
-                        <p class="text-muted mb-0 small">Masuk ke menu <a href="simulasi.php" class="text-decoration-none">Simulasi</a>. Masukkan nilai CPU (%), RAM (%), Request/Detik, Response Time (ms), dan Error Rate (%) sesuai kondisi server saat ini.</p>
+                        <p class="text-muted mb-0 small">Masuk ke menu <a href="simulasi.php" class="text-decoration-none text-primary">Simulasi</a>. Masukkan nilai CPU (%), RAM (%), Request/Detik, Response Time (ms), dan Error Rate (%) sesuai kondisi server saat ini.</p>
                     </div>
                 </div>
                 
@@ -47,13 +47,13 @@ include 'template/sidebar.php';
                     </div>
                 </div>
                 
-                <div class="d-flex align-items-start">
+                <div class="d-flex mb-0 align-items-start">
                     <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3 flex-shrink-0">
                         <i class="bi bi-4-circle-fill text-info fs-4"></i>
                     </div>
                     <div>
                         <h6 class="fw-bold mb-2">Cek Riwayat</h6>
-                        <p class="text-muted mb-0 small">Semua hasil perhitungan otomatis disimpan. Anda bisa melihat atau menghapusnya di menu <a href="riwayat.php" class="text-decoration-none">Data History</a>.</p>
+                        <p class="text-muted mb-0 small">Semua hasil perhitungan otomatis disimpan. Anda bisa melihat atau menghapusnya di menu <a href="riwayat.php" class="text-decoration-none text-primary">Data History</a>.</p>
                     </div>
                 </div>
             </div>
@@ -61,15 +61,15 @@ include 'template/sidebar.php';
 
         <!-- Tentang Aplikasi -->
         <div class="card border-0 shadow-sm fade-in-up">
-            <div class="card-header" style="background: linear-gradient(135deg, #1e293b, #334155);">
-                <h5 class="mb-0 text-white"><i class="bi bi-info-circle me-2"></i>Tentang Aplikasi</h5>
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #1e293b, #334155);">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Tentang Aplikasi</h5>
             </div>
             <div class="card-body">
                 <div class="mb-3">
                     <p class="mb-2">Aplikasi ini dirancang sebagai simulasi <strong>Sistem Pendukung Keputusan (SPK)</strong> untuk manajemen infrastruktur server dengan auto-scaling intelligent.</p>
                 </div>
                 
-                <div class="row g-3">
+                <div class="row g-3 mb-4">
                     <div class="col-6">
                         <div class="p-3 bg-light rounded">
                             <small class="text-muted d-block mb-1">Metode</small>
@@ -98,7 +98,7 @@ include 'template/sidebar.php';
 
                 <div class="mt-4 p-3 bg-primary bg-opacity-10 rounded">
                     <h6 class="mb-2"><i class="bi bi-gear-fill text-primary me-2"></i>Fitur Utama</h6>
-                    <ul class="mb-0 small">
+                    <ul class="mb-0 small ps-3">
                         <li>Multi-variabel analysis (CPU, RAM, Request, RT, Error)</li>
                         <li>Weighted aggregation untuk hasil yang seimbang</li>
                         <li>Real-time monitoring & recommendation</li>
@@ -129,7 +129,7 @@ include 'template/sidebar.php';
                         <tbody>
                             <tr>
                                 <td><strong class="text-primary">CPU</strong></td>
-                                <td><code>0 - 100 %</code></td>
+                                <td><code>0 - 100%</code></td>
                                 <td>
                                     <span class="badge bg-success mb-1">Aman (0-80)</span><br>
                                     <span class="badge bg-danger">Beban (40-100)</span>
@@ -137,7 +137,7 @@ include 'template/sidebar.php';
                             </tr>
                             <tr>
                                 <td><strong class="text-primary">RAM</strong></td>
-                                <td><code>0 - 100 %</code></td>
+                                <td><code>0 - 100%</code></td>
                                 <td>
                                     <span class="badge bg-success mb-1">Aman (0-70)</span><br>
                                     <span class="badge bg-danger">Beban (30-100)</span>
@@ -162,7 +162,7 @@ include 'template/sidebar.php';
                             </tr>
                             <tr>
                                 <td><strong class="text-primary">Error Rate</strong></td>
-                                <td><code>0 - 100 %</code></td>
+                                <td><code>0 - 100%</code></td>
                                 <td>
                                     <span class="badge bg-success mb-1">Rendah (0-3)</span><br>
                                     <span class="badge bg-warning mb-1">Sedang (2-8)</span><br>
@@ -186,40 +186,40 @@ include 'template/sidebar.php';
                     <strong>Logika:</strong> IF - AND - THEN menggunakan weighted aggregation
                 </div>
 
-                <div class="mb-3 p-3 border-start border-success border-3 bg-light">
+                <div class="mb-3 p-3 border-start border-success border-3 bg-light rounded">
                     <div class="d-flex align-items-start">
                         <span class="badge bg-success me-2">R1</span>
-                        <div>
+                        <div class="flex-grow-1">
                             <strong>IF</strong> CPU Aman <strong>AND</strong> RAM Aman <strong>AND</strong> Req Sepi<br>
                             <i class="bi bi-arrow-return-right text-primary ms-2"></i> <strong>THEN</strong> Tambah <span class="badge bg-success">0 Server</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-3 p-3 border-start border-info border-3 bg-light">
+                <div class="mb-3 p-3 border-start border-info border-3 bg-light rounded">
                     <div class="d-flex align-items-start">
                         <span class="badge bg-info me-2">R2</span>
-                        <div>
+                        <div class="flex-grow-1">
                             <strong>IF</strong> CPU Beban <strong>AND</strong> RAM Aman <strong>AND</strong> Req Sepi<br>
                             <i class="bi bi-arrow-return-right text-primary ms-2"></i> <strong>THEN</strong> Tambah <span class="badge bg-info">2 Server</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-3 p-3 border-start border-warning border-3 bg-light">
+                <div class="mb-3 p-3 border-start border-warning border-3 bg-light rounded">
                     <div class="d-flex align-items-start">
                         <span class="badge bg-warning me-2">R3</span>
-                        <div>
+                        <div class="flex-grow-1">
                             <strong>IF</strong> Request Padat (Tanpa peduli resource)<br>
                             <i class="bi bi-arrow-return-right text-primary ms-2"></i> <strong>THEN</strong> Tambah <span class="badge bg-warning">5 Server</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-3 p-3 border-start border-danger border-3 bg-light">
+                <div class="mb-3 p-3 border-start border-danger border-3 bg-light rounded">
                     <div class="d-flex align-items-start">
                         <span class="badge bg-danger me-2">R4</span>
-                        <div>
+                        <div class="flex-grow-1">
                             <strong>IF</strong> CPU Beban <strong>AND</strong> RAM Beban <strong>AND</strong> Req Padat<br>
                             <i class="bi bi-arrow-return-right text-primary ms-2"></i> <strong>THEN</strong> Tambah <span class="badge bg-danger">10 Server</span> <span class="badge bg-dark">Critical</span>
                         </div>

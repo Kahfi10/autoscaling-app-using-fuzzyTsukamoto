@@ -18,7 +18,7 @@ $data = $koneksi->query("SELECT * FROM riwayat ORDER BY id DESC");
     <p>Histori lengkap dari semua simulasi yang telah dijalankan</p>
 </div>
 
-<div class="card border-0 shadow-sm">
+<div class="card border-0 shadow-sm fade-in-up">
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
