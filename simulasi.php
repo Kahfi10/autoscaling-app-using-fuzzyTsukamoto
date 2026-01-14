@@ -32,9 +32,11 @@ if (isset($_POST['proses']) && $table_exists) {
             throw new Exception("Input tidak valid. Periksa kembali nilai parameter.");
         }
 
-        // 1. Hitung dengan 5 variabel
+        // 1. Hitung dengan 5 variabel dan detail kontribusi
         $fuzzy = new FuzzyTsukamoto();
-        $nilai_z = $fuzzy->hitung($cpu, $ram, $req, $response_time, $error_rate);
+        $detail = $fuzzy->hitungDetail($cpu, $ram, $req, $response_time, $error_rate);
+        $nilai_z = $detail['hasil'];
+        $kontribusi = $detail['kontribusi'];
         
         // 2. Tentukan Keputusan
         $status = ($nilai_z > 0.5) ? "Tambah Server" : "Aman";
@@ -84,50 +86,50 @@ if (isset($_POST['proses']) && $table_exists) {
             <div class="row g-3 small">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <strong class="text-primary">📊 CPU Usage (%)</strong>
-                        <p class="mb-1 text-muted">Persentase penggunaan CPU server</p>
+                        <strong class="text-dark"><i class="bi bi-cpu me-1\"></i>📊 CPU Usage (%)</strong>
+                        <p class="mb-1 text-dark small">Persentase penggunaan CPU server</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-success">0-60%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-warning">60-80%</span> Sedang</li>
-                            <li><span class="badge bg-danger">80-100%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30">0-60%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50">60-80%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80">80-100%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mb-3">
-                        <strong class="text-primary">💾 RAM Usage (%)</strong>
-                        <p class="mb-1 text-muted">Persentase penggunaan memori</p>
+                        <strong class="text-dark">💾 RAM Usage (%)</strong>
+                        <p class="mb-1 text-dark small">Persentase penggunaan memori</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-success">0-65%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-warning">65-85%</span> Sedang</li>
-                            <li><span class="badge bg-danger">85-100%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30">0-65%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50">65-85%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80">85-100%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mb-2">
-                        <strong class="text-primary">🔄 Request/Detik</strong>
-                        <p class="mb-1 text-muted">Jumlah request per detik (RPS)</p>
+                        <strong class="text-dark">🔄 Request/Detik</strong>
+                        <p class="mb-1 text-dark small">Jumlah request per detik (RPS)</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-success">0-3500</span> Normal/Rendah</li>
-                            <li><span class="badge bg-warning">3500-6000</span> Sedang</li>
-                            <li><span class="badge bg-danger">>6000</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30">0-3500</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50">3500-6000</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80">>6000</span> Tinggi</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <strong class="text-primary">⏱️ Response Time (ms)</strong>
-                        <p class="mb-1 text-muted">Waktu respons rata-rata sistem</p>
+                        <strong class="text-dark">⏱️ Response Time (ms)</strong>
+                        <p class="mb-1 text-dark small">Waktu respons rata-rata sistem</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-success">0-500ms</span> Cepat/Normal</li>
-                            <li><span class="badge bg-warning">500-1000ms</span> Sedang</li>
-                            <li><span class="badge bg-danger">>1000ms</span> Lambat</li>
+                            <li><span class="badge bg-dark bg-opacity-30">0-500ms</span> Cepat/Normal</li>
+                            <li><span class="badge bg-dark bg-opacity-50">500-1000ms</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80">>1000ms</span> Lambat</li>
                         </ul>
                     </div>
                     <div class="mb-3">
-                        <strong class="text-primary">⚠️ Error Rate (%)</strong>
-                        <p class="mb-1 text-muted">Persentase tingkat error sistem</p>
+                        <strong class="text-dark">⚠️ Error Rate (%)</strong>
+                        <p class="mb-1 text-dark small">Persentase tingkat error sistem</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-success">0-3%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-warning">3-6%</span> Sedang</li>
-                            <li><span class="badge bg-danger">>6%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30">0-3%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50">3-6%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80">>6%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mt-3 p-2 bg-light rounded">
@@ -166,24 +168,24 @@ if (isset($_POST['proses']) && $table_exists) {
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
-                            <i class="bi bi-arrow-repeat text-primary me-1"></i>Request / Detik
+                            <i class="bi bi-arrow-repeat text-dark me-1"></i>Request/Detik
                         </label>
-                        <input type="number" name="req" class="form-control" required placeholder="Contoh: 5000">
-                        <small class="text-muted">Jumlah request per detik (RPS)</small>
+                        <input type="number" name="req" class="form-control" required min="0" step="1" placeholder="Contoh: 3333">
+                        <small class="text-dark">Jumlah request per detik (RPS)</small>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
-                            <i class="bi bi-speedometer2 text-primary me-1"></i>Response Time (ms)
+                            <i class="bi bi-speedometer2 text-dark me-1"></i>Response Time (ms)
                         </label>
                         <input type="number" name="response_time" class="form-control" required min="0" step="0.01" placeholder="Contoh: 350">
-                        <small class="text-muted">Waktu respons dalam milidetik</small>
+                        <small class="text-dark">Waktu respons dalam milidetik</small>
                     </div>
                     <div class="mb-4">
                         <label class="form-label">
-                            <i class="bi bi-exclamation-triangle text-primary me-1"></i>Error Rate (%)
+                            <i class="bi bi-exclamation-triangle text-dark me-1"></i>Error Rate (%)
                         </label>
                         <input type="number" name="error_rate" class="form-control" required min="0" max="100" step="0.01" placeholder="Contoh: 2.5">
-                        <small class="text-muted">Persentase error sistem (0-100)</small>
+                        <small class="text-dark">Persentase error sistem (0-100)</small>
                     </div>
                     <button type="button" class="btn btn-primary w-100 py-3" id="submitBtn">
                         <i class="bi bi-calculator me-2"></i>Hitung & Simpan Hasil
@@ -247,7 +249,7 @@ if (isset($_POST['proses']) && $table_exists) {
                             <div class="card-body text-center p-5">
                                 <div class="mb-4">
                                     <i class="bi bi-graph-up-arrow fs-1 text-primary mb-3 d-block"></i>
-                                    <h5 class="text-muted mb-0">Rekomendasi Server</h5>
+                                    <h5 class="text-muted mb-0">Hasil Perhitungan</h5>
                                 </div>
                                 <div class="display-2 fw-bold text-gradient mb-4">${parseFloat(data.nilai_z).toFixed(2)}</div>
                                 <p class="text-muted mb-4">Unit server yang direkomendasikan</p>
@@ -257,6 +259,40 @@ if (isset($_POST['proses']) && $table_exists) {
                                             ? '<i class="bi bi-exclamation-triangle-fill me-2"></i>Perlu Tambah Server' 
                                             : '<i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal'}
                                     </h4>
+                                </div>
+                                
+                                <!-- Kontribusi Parameter -->
+                                <div class="mt-4 p-4 bg-light rounded text-start">
+                                    <h6 class="mb-3 text-center"><i class="bi bi-bar-chart-fill me-2"></i>Kontribusi Setiap Parameter</h6>
+                                    <div class="row g-2 small">
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-cpu text-primary me-1"></i>CPU Usage</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.cpu}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-memory text-primary me-1"></i>RAM Usage</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.ram}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span><i class="bi bi-arrow-repeat text-primary me-1"></i>Request/s</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.request}%</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-speedometer2 text-primary me-1"></i>Response Time</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.response_time}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-exclamation-triangle text-primary me-1"></i>Error Rate</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.error_rate}%</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-3 pt-2 border-top">
+                                        <small class="text-muted">Berdasarkan parameter yang Anda input</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -313,7 +349,42 @@ if (isset($_POST['proses']) && $table_exists) {
                                             : '<i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal'}
                                     </h4>
                                 </div>
-                                <div class="mt-4 p-3 bg-light rounded small">
+                                
+                                <!-- Kontribusi Parameter -->
+                                <div class="mt-4 p-4 bg-light rounded text-start">
+                                    <h6 class="mb-3 text-center"><i class="bi bi-bar-chart-fill me-2"></i>Kontribusi Setiap Parameter</h6>
+                                    <div class="row g-2 small">
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-cpu text-primary me-1"></i>CPU Usage</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.cpu}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-memory text-primary me-1"></i>RAM Usage</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.ram}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span><i class="bi bi-arrow-repeat text-primary me-1"></i>Request/s</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.request}%</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-speedometer2 text-primary me-1"></i>Response Time</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.response_time}%</strong>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="bi bi-exclamation-triangle text-primary me-1"></i>Error Rate</span>
+                                                <strong class="badge bg-dark">${data.kontribusi.error_rate}%</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-3 pt-2 border-top">
+                                        <small class="text-muted">Berdasarkan parameter yang Anda input</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3 p-3 bg-light rounded small">
                                     <strong>Debug Info:</strong><br>
                                     CPU: ${data.cpu}% | RAM: ${data.ram}% | Request: ${data.req} RPS<br>
                                     Response: ${data.response_time}ms | Error: ${data.error_rate}%
@@ -349,11 +420,11 @@ if (isset($_POST['proses']) && $table_exists) {
             <div class="card border-0 shadow-lg fade-in-up">
                 <div class="card-body text-center p-5">
                     <div class="mb-4">
-                        <i class="bi bi-graph-up-arrow fs-1 text-primary mb-3 d-block"></i>
-                        <h5 class="text-muted mb-0">Rekomendasi Server</h5>
+                        <i class="bi bi-graph-up-arrow fs-1 text-dark mb-3 d-block"></i>
+                        <h5 class="text-dark mb-0">Hasil Perhitungan</h5>
                     </div>
                     <div class="display-2 fw-bold text-gradient mb-4"><?= number_format($hasil, 2) ?></div>
-                    <p class="text-muted mb-4">Unit server yang direkomendasikan</p>
+                    <p class="text-dark mb-4">Unit server yang direkomendasikan</p>
                     <div class="border-top pt-4">
                         <h4 class="<?= ($hasil > 0.5) ? 'text-danger' : 'text-success' ?> mb-0">
                             <?php if ($hasil > 0.5): ?>
@@ -362,6 +433,47 @@ if (isset($_POST['proses']) && $table_exists) {
                                 <i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal
                             <?php endif; ?>
                         </h4>
+                    </div>
+                    
+                    <!-- Bobot Penentu -->
+                    <div class="mt-4 p-4 bg-light rounded text-start">
+                        <h6 class="mb-3 text-center"><i class="bi bi-bar-chart-fill me-2"></i>Kontribusi Setiap Parameter</h6>
+                        <div class="row g-2 small">
+                            <div class="col-6">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span><i class="bi bi-cpu text-primary me-1"></i>CPU Usage</span>
+                                    <strong class="badge bg-dark"><?= number_format($kontribusi['cpu'], 1) ?>%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span><i class="bi bi-memory text-primary me-1"></i>RAM Usage</span>
+                                    <strong class="badge bg-dark"><?= number_format($kontribusi['ram'], 1) ?>%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span><i class="bi bi-arrow-repeat text-primary me-1"></i>Request/s</span>
+                                    <strong class="badge bg-dark"><?= number_format($kontribusi['request'], 1) ?>%</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span><i class="bi bi-speedometer2 text-primary me-1"></i>Response Time</span>
+                                    <strong class="badge bg-dark"><?= number_format($kontribusi['response_time'], 1) ?>%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span><i class="bi bi-exclamation-triangle text-primary me-1"></i>Error Rate</span>
+                                    <strong class="badge bg-dark"><?= number_format($kontribusi['error_rate'], 1) ?>%</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 pt-2 border-top">
+                            <small class="text-dark">Berdasarkan parameter yang Anda input</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Debug Info -->
+                    <div class="mt-3 p-3 bg-light rounded small">
+                        <strong>Debug Info:</strong><br>
+                        CPU: <?= $cpu ?>% | RAM: <?= $ram ?>% | Request: <?= $req ?> RPS<br>
+                        Response: <?= $response_time ?>ms | Error: <?= $error_rate ?>%
                     </div>
                 </div>
             </div>

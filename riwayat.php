@@ -39,21 +39,21 @@ $data = $koneksi->query("SELECT * FROM riwayat ORDER BY id DESC");
                     <?php while($row = $data->fetch(PDO::FETCH_ASSOC)): ?>
                     <tr>
                         <td class="fw-medium"><?= date('d/m/Y H:i', strtotime($row['tanggal'])) ?></td>
-                        <td><span class="badge bg-info bg-opacity-25 text-dark"><?= $row['cpu'] ?>%</span></td>
-                        <td><span class="badge bg-info bg-opacity-25 text-dark"><?= $row['ram'] ?>%</span></td>
-                        <td><?= number_format($row['req']) ?></td>
-                        <td><?= number_format($row['response_time'], 0) ?>ms</td>
-                        <td><?= number_format($row['error_rate'], 2) ?>%</td>
-                        <td class="fw-bold text-primary"><?= number_format($row['hasil_z'], 2) ?></td>
+                        <td><span class="badge bg-dark bg-opacity-50 text-light"><?= $row['cpu'] ?>%</span></td>
+                        <td><span class="badge bg-dark bg-opacity-50 text-light"><?= $row['ram'] ?>%</span></td>
+                        <td class="fw-medium text-dark"><?= number_format($row['req']) ?></td>
+                        <td class="fw-medium text-dark"><?= number_format($row['response_time'], 0) ?>ms</td>
+                        <td class="fw-medium text-dark"><?= number_format($row['error_rate'], 2) ?>%</td>
+                        <td class="fw-bold text-dark"><?= number_format($row['hasil_z'], 2) ?></td>
                         <td>
                             <?php if($row['keputusan'] == 'Aman'): ?>
-                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Optimal</span>
+                                <span class="badge bg-dark"><i class="bi bi-check-circle me-1"></i>Optimal</span>
                             <?php else: ?>
-                                <span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Scale Up</span>
+                                <span class="badge bg-dark"><i class="bi bi-exclamation-triangle me-1"></i>Scale Up</span>
                             <?php endif; ?>
                         </td>
                         <td>
-                            <a href="?hapus=<?= $row['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                            <a href="?hapus=<?= $row['id'] ?>" class="btn btn-sm btn-dark" onclick="return confirm('Yakin ingin menghapus data ini?')">
                                 <i class="bi bi-trash"></i>
                             </a>
                         </td>

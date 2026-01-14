@@ -129,16 +129,23 @@ class FuzzyTsukamoto {
 
         // === TIER 1: Kondisi Aman (0-2 server) ===
         // R1: Dominasi LOW - sistem sangat ringan
-        if ($low_score > 0.6) {
+        if ($low_score > 0.5) {
             $alpha = $low_score;
-            $z = 0 + ($low_score < 0.8 ? 0.5 : 0); // 0-0.5 server
+            $z = 0.2 + ($low_score * 0.3); // 0.2-0.5 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Beban sangat rendah'];
         }
 
+        // R1B: Jika semua parameter LOW/MEDIUM - kondisi normal
+        if ($low_score > 0.4 && $med_score < 0.4 && $high_score < 0.3) {
+            $alpha = 0.6;
+            $z = 0.5; // 0.5 server
+            $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Kondisi normal'];
+        }
+
         // R2: LOW-MEDIUM transition
-        if ($low_score > 0.3 && $med_score > 0.2) {
+        if ($low_score > 0.3 && $med_score > 0.3 && $high_score < 0.3) {
             $alpha = min($low_score, $med_score);
-            $z = 1.0 + ($med_score * 0.5); // 1-1.5 server
+            $z = 1.2 + ($med_score * 0.5); // 1.2-1.7 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Transisi rendah-sedang'];
         }
 
@@ -174,38 +181,45 @@ class FuzzyTsukamoto {
         }
 
         // === RULES KHUSUS: Penanganan Kondisi Spesifik ===
-        // R7: Error rate tinggi (emergency rule)
-        if ($err_high > 0.6) {
-            $alpha = $err_high * 0.8;
-            $z = 7.0 + ($err_high * 3); // 7-10 server
+        // R7: Error rate tinggi (emergency rule) - hanya jika error_rate >= 6%
+        if ($err_high > 0.6 && $error_rate >= 6) {
+            $alpha = $err_high * 0.6;
+            $z = 6.0 + ($err_high * 2.5); // 6-8.5 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Error rate kritis'];
         }
 
         // R8: Response time sangat tinggi (performance emergency)
-        if ($rt_high > 0.7) {
+        if ($rt_high > 0.7 && $response_time > 1200) {
             $alpha = $rt_high * 0.7;
-            $z = 6.5 + ($rt_high * 3); // 6.5-9.5 server
+            $z = 5.5 + ($rt_high * 2.5); // 5.5-8 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Response time kritis'];
         }
 
         // R9: Traffic spike (request tinggi tapi resource ok)
-        if ($req_high > 0.7 && $cpu_low > 0.5) {
+        if ($req_high > 0.7 && $cpu_low > 0.4) {
             $alpha = min($req_high, $cpu_low);
-            $z = 4.0 + ($req_high * 2); // 4-6 server
+            $z = 3.5 + ($req_high * 1.5); // 3.5-5 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Traffic spike'];
         }
 
         // R10: Resource bottleneck (CPU/RAM tinggi tapi request rendah)
-        if (($cpu_high > 0.6 || $ram_high > 0.6) && $req_low > 0.4) {
+        if (($cpu_high > 0.5 || $ram_high > 0.5) && $req_low > 0.4) {
             $alpha = max($cpu_high, $ram_high) * 0.7;
-            $z = 5.0 + (max($cpu_high, $ram_high) * 2); // 5-7 server
+            $z = 4.5 + (max($cpu_high, $ram_high) * 1.5); // 4.5-6 server
             $rules[] = ['alpha' => $alpha, 'z' => $z, 'desc' => 'Resource bottleneck'];
         }
 
         // 4. Defuzzifikasi dengan Weighted Average
         if (empty($rules)) {
-            // Fallback: gunakan skor agregat langsung
-            return $low_score * 0 + $med_score * 3 + $high_score * 8;
+            // Fallback: gunakan skor agregat langsung jika tidak ada rules yang match
+            // Ini mencegah output selalu 10
+            if ($low_score > max($med_score, $high_score)) {
+                return 0.5 * $low_score; // 0-0.5 server
+            } elseif ($med_score > max($low_score, $high_score)) {
+                return 2.5 + ($med_score * 1.5); // 2.5-4 server
+            } else {
+                return 5.0 + ($high_score * 2); // 5-7 server
+            }
         }
 
         $atas = 0.0;
@@ -220,6 +234,83 @@ class FuzzyTsukamoto {
         
         // Clamp hasil akhir ke range yang masuk akal (0-10 server)
         return $this->clamp($hasil, 0, 10);
+    }
+
+    // Method baru: Hitung kontribusi setiap parameter terhadap hasil akhir
+    public function hitungDetail($cpu, $ram, $req, $response_time = 0, $error_rate = 0) {
+        // Normalisasi dasar
+        $cpu = $this->clamp((float)$cpu, 0, 100);
+        $ram = $this->clamp((float)$ram, 0, 100);
+        $req = max(0.0, (float)$req);
+        $response_time = max(0.0, (float)$response_time);
+        $error_rate = $this->clamp((float)$error_rate, 0, 100);
+
+        // Hitung hasil utama
+        $hasil = $this->hitung($cpu, $ram, $req, $response_time, $error_rate);
+
+        // Hitung kontribusi dengan mengubah satu parameter pada satu waktu ke nilai netral
+        // Dan melihat bagaimana hasilnya berubah
+        
+        // Nilai netral untuk masing-masing parameter
+        $neutral_cpu = 50;
+        $neutral_ram = 50;
+        $neutral_req = 3500;
+        $neutral_rt = 500;
+        $neutral_err = 2.5;
+        
+        // Hitung hasil tanpa pengaruh setiap parameter
+        $hasil_without_cpu = $this->hitung($neutral_cpu, $ram, $req, $response_time, $error_rate);
+        $hasil_without_ram = $this->hitung($cpu, $neutral_ram, $req, $response_time, $error_rate);
+        $hasil_without_req = $this->hitung($cpu, $ram, $neutral_req, $response_time, $error_rate);
+        $hasil_without_rt = $this->hitung($cpu, $ram, $req, $neutral_rt, $error_rate);
+        $hasil_without_err = $this->hitung($cpu, $ram, $req, $response_time, $neutral_err);
+        
+        // Hitung dampak (impact) setiap parameter - semakin besar perbedaan, semakin besar dampaknya
+        $impact_cpu = abs($hasil - $hasil_without_cpu);
+        $impact_ram = abs($hasil - $hasil_without_ram);
+        $impact_req = abs($hasil - $hasil_without_req);
+        $impact_rt = abs($hasil - $hasil_without_rt);
+        $impact_err = abs($hasil - $hasil_without_err);
+        
+        // Tambahkan bobot dasar agar parameter yang tidak aktif tetap memiliki kontribusi minimum
+        $impact_cpu = max($impact_cpu, 0.1) * $this->weights['cpu'];
+        $impact_ram = max($impact_ram, 0.1) * $this->weights['ram'];
+        $impact_req = max($impact_req, 0.1) * $this->weights['request'];
+        $impact_rt = max($impact_rt, 0.1) * $this->weights['response_time'];
+        $impact_err = max($impact_err, 0.1) * $this->weights['error_rate'];
+
+        $total_impact = $impact_cpu + $impact_ram + $impact_req + $impact_rt + $impact_err;
+
+        // Konversi ke persentase kontribusi
+        $kontribusi = [];
+        if ($total_impact > 0) {
+            $kontribusi['cpu'] = round(($impact_cpu / $total_impact) * 100, 1);
+            $kontribusi['ram'] = round(($impact_ram / $total_impact) * 100, 1);
+            $kontribusi['request'] = round(($impact_req / $total_impact) * 100, 1);
+            $kontribusi['response_time'] = round(($impact_rt / $total_impact) * 100, 1);
+            $kontribusi['error_rate'] = round(($impact_err / $total_impact) * 100, 1);
+        } else {
+            // Jika tidak ada impact, gunakan bobot default
+            $kontribusi = [
+                'cpu' => 25,
+                'ram' => 20,
+                'request' => 25,
+                'response_time' => 20,
+                'error_rate' => 10
+            ];
+        }
+
+        return [
+            'hasil' => $hasil,
+            'kontribusi' => $kontribusi,
+            'input' => [
+                'cpu' => $cpu,
+                'ram' => $ram,
+                'request' => $req,
+                'response_time' => $response_time,
+                'error_rate' => $error_rate
+            ]
+        ];
     }
 }
 ?>

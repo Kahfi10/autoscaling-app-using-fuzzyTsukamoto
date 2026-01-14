@@ -14,26 +14,25 @@ try {
             
             $html = '<div class="table-responsive">';
             $html .= '<table class="table table-sm table-hover">';
-            $html .= '<thead><tr><th>No</th><th>CPU</th><th>RAM</th><th>Request</th><th>Response</th><th>Error</th><th>Hasil Z</th><th>Keputusan</th></tr></thead>';
+            $html .= '<thead style="background: linear-gradient(135deg, #2a2a2a, #404040); color: #ffffff;"><tr><th>No</th><th>CPU</th><th>RAM</th><th>Request</th><th>Response</th><th>Error</th><th>Hasil Z</th><th>Keputusan</th></tr></thead>';
             $html .= '<tbody>';
             
             foreach ($data as $i => $row) {
-                $decisionClass = $row['keputusan'] == 'Tambah Server' ? 'bg-danger bg-opacity-10' : 'bg-success bg-opacity-10';
-                $html .= '<tr class="' . $decisionClass . '">';
-                $html .= '<td>' . ($i + 1) . '</td>';
-                $html .= '<td>' . number_format($row['cpu'], 1) . '%</td>';
-                $html .= '<td>' . number_format($row['ram'], 1) . '%</td>';
-                $html .= '<td>' . $row['req'] . '</td>';
-                $html .= '<td>' . number_format($row['response_time'], 0) . 'ms</td>';
-                $html .= '<td>' . number_format($row['error_rate'], 1) . '%</td>';
-                $html .= '<td><strong>' . number_format($row['hasil_z'], 2) . '</strong></td>';
-                $html .= '<td><span class="badge ' . ($row['keputusan'] == 'Tambah Server' ? 'bg-danger' : 'bg-success') . '">' . $row['keputusan'] . '</span></td>';
+                $html .= '<tr class="text-dark">';
+                $html .= '<td class="fw-bold">' . ($i + 1) . '</td>';
+                $html .= '<td class="fw-medium">' . number_format($row['cpu'], 1) . '%</td>';
+                $html .= '<td class="fw-medium">' . number_format($row['ram'], 1) . '%</td>';
+                $html .= '<td class="fw-medium">' . $row['req'] . '</td>';
+                $html .= '<td class="fw-medium">' . number_format($row['response_time'], 0) . 'ms</td>';
+                $html .= '<td class="fw-medium">' . number_format($row['error_rate'], 1) . '%</td>';
+                $html .= '<td><strong class="text-dark">' . number_format($row['hasil_z'], 2) . '</strong></td>';
+                $html .= '<td><span class="badge bg-dark">' . $row['keputusan'] . '</span></td>';
                 $html .= '</tr>';
             }
             
             $html .= '</tbody></table></div>';
             if (empty($data)) {
-                $html = '<div class="alert alert-info">Tidak ada data simulasi</div>';
+                $html = '<div class="alert alert-light border border-2 border-dark"><i class="bi bi-info-circle me-2"></i>Tidak ada data simulasi</div>';
             }
             break;
             

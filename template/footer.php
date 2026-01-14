@@ -1,6 +1,39 @@
 </div> </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+// Mobile Sidebar Toggle
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const mainContent = document.getElementById('mainContent');
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('show');
+    });
+    
+    // Close sidebar when clicking on a link
+    const sidebarLinks = sidebar.querySelectorAll('a');
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            sidebar.classList.remove('show');
+        });
+    });
+    
+    // Close sidebar when clicking outside (on content area)
+    mainContent.addEventListener('click', function() {
+        if (window.innerWidth < 992) {
+            sidebar.classList.remove('show');
+        }
+    });
+    
+    // Close sidebar on window resize if going back to desktop
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 992) {
+            sidebar.classList.remove('show');
+        }
+    });
+}
+
 // Smooth scroll behavior
 document.documentElement.style.scrollBehavior = 'smooth';
 

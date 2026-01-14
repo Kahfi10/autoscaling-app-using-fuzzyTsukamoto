@@ -16,19 +16,26 @@ try {
         throw new Exception("Input tidak valid");
     }
     
-    // Hitung
+    // Hitung dengan detail kontribusi
     $fuzzy = new FuzzyTsukamoto();
-    $nilai_z = $fuzzy->hitung($cpu, $ram, $req, $response_time, $error_rate);
+    $detail = $fuzzy->hitungDetail($cpu, $ram, $req, $response_time, $error_rate);
     
     echo json_encode([
         'success' => true,
-        'nilai_z' => round($nilai_z, 4),
+        'nilai_z' => round($detail['hasil'], 4),
         'cpu' => $cpu,
         'ram' => $ram,
         'req' => $req,
         'response_time' => $response_time,
         'error_rate' => $error_rate,
-        'status' => $nilai_z > 0.5 ? 'Tambah Server' : 'Aman'
+        'status' => $detail['hasil'] > 0.5 ? 'Tambah Server' : 'Aman',
+        'kontribusi' => [
+            'cpu' => round($detail['kontribusi']['cpu'], 2),
+            'ram' => round($detail['kontribusi']['ram'], 2),
+            'request' => round($detail['kontribusi']['request'], 2),
+            'response_time' => round($detail['kontribusi']['response_time'], 2),
+            'error_rate' => round($detail['kontribusi']['error_rate'], 2)
+        ]
     ]);
     
 } catch(Exception $e) {

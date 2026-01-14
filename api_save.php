@@ -17,9 +17,10 @@ try {
         throw new Exception("Input tidak valid. Periksa kembali nilai parameter.");
     }
     
-    // Hitung
+    // Hitung dengan detail kontribusi
     $fuzzy = new FuzzyTsukamoto();
-    $nilai_z = $fuzzy->hitung($cpu, $ram, $req, $response_time, $error_rate);
+    $detail = $fuzzy->hitungDetail($cpu, $ram, $req, $response_time, $error_rate);
+    $nilai_z = $detail['hasil'];
     
     // Status
     $status = ($nilai_z > 0.5) ? "Tambah Server" : "Aman";
@@ -47,7 +48,14 @@ try {
         'success' => true,
         'message' => '✓ Berhasil dihitung & disimpan!',
         'nilai_z' => round($nilai_z, 4),
-        'status' => $status
+        'status' => $status,
+        'kontribusi' => [
+            'cpu' => round($detail['kontribusi']['cpu'], 2),
+            'ram' => round($detail['kontribusi']['ram'], 2),
+            'request' => round($detail['kontribusi']['request'], 2),
+            'response_time' => round($detail['kontribusi']['response_time'], 2),
+            'error_rate' => round($detail['kontribusi']['error_rate'], 2)
+        ]
     ]);
     
 } catch(Exception $e) {

@@ -152,13 +152,13 @@ $danger = $koneksi->query("SELECT COUNT(*) FROM riwayat WHERE keputusan = 'Tamba
 <div class="modal fade" id="detailModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content border-0 shadow-lg">
-            <div class="modal-header border-bottom">
-                <h5 class="modal-title" id="detailTitle"></h5>
+            <div class="modal-header border-bottom" style="background: linear-gradient(135deg, #f0f0f0, #e8e8e8);">
+                <h5 class="modal-title text-dark" id="detailTitle"></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body" id="detailContent" style="max-height: 500px; overflow-y: auto;">
+            <div class="modal-body text-dark" id="detailContent" style="max-height: 500px; overflow-y: auto;">
                 <div class="text-center p-5">
-                    <div class="spinner-border text-primary" role="status">
+                    <div class="spinner-border" style="color: #333333;" role="status">
                         <span class="visually-hidden">Loading...</span>
                     </div>
                 </div>
