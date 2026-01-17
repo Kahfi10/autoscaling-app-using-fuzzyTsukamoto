@@ -66,6 +66,10 @@ body {
   box-shadow: var(--shadow-xl);
   position: relative;
   overflow: hidden;
+  width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
 }
 
 .sidebar::before {
@@ -137,6 +141,11 @@ body {
 
 .sidebar a.active::before {
   transform: scaleY(1);
+}
+
+/* Sidebar Overlay */
+#sidebarOverlay {
+  transition: opacity 0.3s ease;
 }
 
 .sidebar a i {
@@ -314,7 +323,7 @@ body > .d-flex {
 .stat-card h6 {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #1a1a1a;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
@@ -323,19 +332,20 @@ body > .d-flex {
 .stat-card .display-5 {
   font-weight: 800;
   font-size: 2rem;
-  color: var(--text-primary);
+  color: #000000;
   line-height: 1;
   margin: 0.5rem 0;
 }
 
 .stat-card .small {
-  color: var(--text-muted);
+  color: #333333;
   font-size: 0.8rem;
   margin-bottom: 0;
 }
 
 .stat-card i {
-  opacity: 0.7;
+  opacity: 1;
+  color: #1a1a1a;
   transition: var(--transition);
 }
 
@@ -642,6 +652,39 @@ body > .d-flex {
   animation: fadeInUp 0.6s ease forwards;
 }
 
+/* Disable semua animasi di mobile untuk performa */
+@media (max-width: 768px) {
+  .fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  
+  .fade-in-up:nth-child(1),
+  .fade-in-up:nth-child(2),
+  .fade-in-up:nth-child(3),
+  .fade-in-up:nth-child(4),
+  .fade-in-up:nth-child(5) {
+    animation-delay: 0s !important;
+  }
+  
+  /* Disable semua transition yang tidak essential */
+  * {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  /* Kecuali sidebar dan essential transitions */
+  .sidebar {
+    transition: left 0.3s ease !important;
+  }
+  
+  .btn, .form-control, input, a {
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+}
+
 .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
 .fade-in-up:nth-child(2) { animation-delay: 0.2s; }
 .fade-in-up:nth-child(3) { animation-delay: 0.3s; }
@@ -769,11 +812,15 @@ body > .d-flex {
 @media (max-width: 992px) {
   .sidebar {
     position: fixed !important;
-    left: -260px !important;
+    left: -280px !important;
+    width: 280px !important;
     height: 100vh !important;
     top: 0 !important;
-    z-index: 1040 !important;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.2) !important;
+    z-index: 1035 !important;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3) !important;
+    transition: left 0.35s ease !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
   }
   
   .sidebar.show {
@@ -786,6 +833,13 @@ body > .d-flex {
   
   #mainContent {
     margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    left: -280px !important;
   }
 }
 
@@ -793,6 +847,55 @@ body > .d-flex {
   .content {
     padding: 1rem;
     margin-top: 50px;
+  }
+  
+  /* Sidebar toggle button harus selalu visible dan clickable */
+  #sidebarToggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1050 !important;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    background: #333333;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    pointer-events: auto !important;
+  }
+  
+  #sidebarToggle:active {
+    opacity: 0.8;
+  }
+  
+  /* Pastikan semua link dan button clickable */
+  a, button, .btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+  }
+  
+  /* Fix untuk hero buttons di mobile */
+  .hero .btn {
+    min-height: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Pastikan gap flex tidak memblokir click */
+  .d-flex.gap-2 {
+    gap: 0.75rem !important;
   }
   
   .hero {
@@ -813,6 +916,7 @@ body > .d-flex {
     padding: 0.5rem 1rem;
     width: 100%;
     margin-bottom: 0.5rem;
+    min-height: 48px;
   }
   
   .d-flex.gap-2 {
@@ -822,6 +926,7 @@ body > .d-flex {
   
   .d-flex.gap-2 .btn {
     width: 100% !important;
+    margin: 0 !important;
   }
   
   .stat-card {
@@ -1043,7 +1148,6 @@ body > .d-flex {
     padding: 0.75rem 1rem;
     font-size: 0.95rem;
   }
-}
 
 /* Loading Spinner */
 .spinner-border-sm {

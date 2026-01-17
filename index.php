@@ -33,9 +33,6 @@ $danger = $koneksi->query("SELECT COUNT(*) FROM riwayat WHERE keputusan = 'Tamba
         <div class="card border-0 shadow-sm fade-in-up" style="transition-delay:.2s">
             <div class="card-body">
                 <div class="d-flex align-items-start">
-                    <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3 flex-shrink-0">
-                        <i class="bi bi-info-circle-fill text-primary fs-3"></i>
-                    </div>
                     <div class="flex-grow-1">
                         <h5 class="card-title mb-3">
                             <i class="bi bi-cpu-fill text-primary me-2"></i>Tentang Aplikasi Auto-Scaling
@@ -157,7 +154,7 @@ $danger = $koneksi->query("SELECT COUNT(*) FROM riwayat WHERE keputusan = 'Tamba
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body text-dark" id="detailContent" style="max-height: 500px; overflow-y: auto;">
-                <div class="text-center p-5">
+                <div class="text-center" style="color: #333333; padding: 5rem;">
                     <div class="spinner-border" style="color: #333333;" role="status">
                         <span class="visually-hidden">Loading...</span>
                     </div>

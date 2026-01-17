@@ -23,7 +23,7 @@ include 'template/sidebar.php';
                 <div class="border rounded p-3">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>LOW</strong>: 0-60%</span>
+                            <span><strong>LOW</strong>: 35-60%</span>
                             <span class="badge bg-success">Rendah</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -32,7 +32,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>MEDIUM</strong>: 45-80%</span>
+                            <span><strong>MEDIUM</strong>: 62-80%</span>
                             <span class="badge bg-warning">Sedang</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -41,7 +41,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-0">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>HIGH</strong>: 70-100%</span>
+                            <span><strong>HIGH</strong>: 85-100%</span>
                             <span class="badge bg-danger">Tinggi</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -57,7 +57,7 @@ include 'template/sidebar.php';
                 <div class="border rounded p-3">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>LOW</strong>: 0-65%</span>
+                            <span><strong>LOW</strong>: 35-65%</span>
                             <span class="badge bg-success">Rendah</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -66,7 +66,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>MEDIUM</strong>: 50-85%</span>
+                            <span><strong>MEDIUM</strong>: 70-85%</span>
                             <span class="badge bg-warning">Sedang</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -75,7 +75,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-0">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>HIGH</strong>: 70-100%</span>
+                            <span><strong>HIGH</strong>: 90-100%</span>
                             <span class="badge bg-danger">Tinggi</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -91,7 +91,7 @@ include 'template/sidebar.php';
                 <div class="border rounded p-3">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>LOW</strong>: 0-3500 RPS</span>
+                            <span><strong>LOW</strong>: 1500-3500 RPS</span>
                             <span class="badge bg-success">Rendah</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -100,7 +100,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>MEDIUM</strong>: 2500-6500 RPS</span>
+                            <span><strong>MEDIUM</strong>: 4500-6500 RPS</span>
                             <span class="badge bg-warning">Sedang</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -109,7 +109,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-0">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>HIGH</strong>: 5000+ RPS</span>
+                            <span><strong>HIGH</strong>: 8000+ RPS</span>
                             <span class="badge bg-danger">Tinggi</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -125,7 +125,7 @@ include 'template/sidebar.php';
                 <div class="border rounded p-3">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>LOW</strong>: 0-500ms</span>
+                            <span><strong>LOW</strong>: 200-500ms</span>
                             <span class="badge bg-success">Cepat</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -134,7 +134,7 @@ include 'template/sidebar.php';
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>MEDIUM</strong>: 400-1500ms</span>
+                            <span><strong>MEDIUM</strong>: 800-1500ms</span>
                             <span class="badge bg-warning">Sedang</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -159,7 +159,7 @@ include 'template/sidebar.php';
                 <div class="border rounded p-3">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span><strong>LOW</strong>: 0-3%</span>
+                            <span><strong>LOW</strong>: 1-3%</span>
                             <span class="badge bg-success">Baik</span>
                         </div>
                         <div class="progress" style="height: 8px;">
@@ -210,8 +210,19 @@ include 'template/sidebar.php';
                         <span class="badge bg-success me-2 mt-1">R1</span>
                         <div>
                             <strong>Dominasi LOW - Sistem sangat ringan</strong>
-                            <p class="text-muted mb-1 small">IF Beban Keseluruhan LOW > 0.6 THEN Server = 0-0.5</p>
-                            <small class="text-secondary">Bobot: LOW Score dominan, sistem sangat ringan, tidak perlu server tambahan</small>
+                            <p class="text-muted mb-1 small">IF LOW Score > 0.5 THEN Server = 0.2-0.5</p>
+                            <small class="text-secondary">Bobot: Semua metrik mayoritas di level rendah, sistem sangat ringan, minimal/tanpa server tambahan</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 p-3 bg-light rounded">
+                    <div class="d-flex align-items-start">
+                        <span class="badge bg-success me-2 mt-1">R1B</span>
+                        <div>
+                            <strong>Kondisi Normal</strong>
+                            <p class="text-muted mb-1 small">IF LOW Score > 0.4 AND MEDIUM Score < 0.4 AND HIGH Score < 0.3 THEN Server = 0.5</p>
+                            <small class="text-secondary">Bobot: Kondisi normal/stabil, tidak ada metrik yang mengkhawatirkan</small>
                         </div>
                     </div>
                 </div>
@@ -221,8 +232,8 @@ include 'template/sidebar.php';
                         <span class="badge bg-success me-2 mt-1">R2</span>
                         <div>
                             <strong>LOW-MEDIUM Transition</strong>
-                            <p class="text-muted mb-1 small">IF LOW Score > 0.3 AND MEDIUM Score > 0.2 THEN Server = 1-1.5</p>
-                            <small class="text-secondary">Bobot: Sistem mulai terbeban, bisa pertahankan dengan 1 server</small>
+                            <p class="text-muted mb-1 small">IF LOW Score > 0.3 AND MEDIUM Score > 0.3 AND HIGH Score < 0.3 THEN Server = 1.2-1.7</p>
+                            <small class="text-secondary">Bobot: Transisi dari beban rendah ke sedang, mulai butuh skalabilitas</small>
                         </div>
                     </div>
                 </div>
@@ -304,8 +315,8 @@ include 'template/sidebar.php';
                         <span class="badge bg-danger me-2 mt-1">R7</span>
                         <div>
                             <strong>Error Rate Tinggi (Emergency Rule)</strong>
-                            <p class="text-muted mb-1 small">IF Error Rate HIGH > 0.6 THEN Server = 7-10</p>
-                            <small class="text-secondary">Bobot: Error rate kritis, butuh immediate scale up</small>
+                            <p class="text-muted mb-1 small">IF Error Rate HIGH > 0.6 AND Error Rate ≥ 6% THEN Server = 6-8.5</p>
+                            <small class="text-secondary">Bobot: Error rate kritis (≥6%), butuh immediate scale up untuk stabilitas sistem</small>
                         </div>
                     </div>
                 </div>
@@ -315,8 +326,8 @@ include 'template/sidebar.php';
                         <span class="badge bg-danger me-2 mt-1">R8</span>
                         <div>
                             <strong>Response Time Sangat Tinggi (Performance Emergency)</strong>
-                            <p class="text-muted mb-1 small">IF Response Time HIGH > 0.7 THEN Server = 6.5-9.5</p>
-                            <small class="text-secondary">Bobot: Performance kritis, perlu urgent resource increase</small>
+                            <p class="text-muted mb-1 small">IF Response Time HIGH > 0.7 AND Response Time > 1200ms THEN Server = 5.5-8</p>
+                            <small class="text-secondary">Bobot: Performance kritis (>1200ms), user experience terganggu, perlu urgent resource increase</small>
                         </div>
                     </div>
                 </div>
@@ -326,8 +337,8 @@ include 'template/sidebar.php';
                         <span class="badge bg-danger me-2 mt-1">R9</span>
                         <div>
                             <strong>Traffic Spike (Request Tinggi, Resource OK)</strong>
-                            <p class="text-muted mb-1 small">IF Request HIGH > 0.7 AND CPU LOW > 0.5 THEN Server = 4-6</p>
-                            <small class="text-secondary">Bobot: Traffic spike tapi resource masih oke, perlu preemptive scaling</small>
+                            <p class="text-muted mb-1 small">IF Request HIGH > 0.7 AND CPU LOW > 0.4 THEN Server = 3.5-5</p>
+                            <small class="text-secondary">Bobot: Traffic spike signifikan tapi CPU masih rendah, perlu preemptive scaling sebelum resource saturated</small>
                         </div>
                     </div>
                 </div>
@@ -337,8 +348,8 @@ include 'template/sidebar.php';
                         <span class="badge bg-danger me-2 mt-1">R10</span>
                         <div>
                             <strong>Resource Bottleneck (CPU/RAM Tinggi, Request Rendah)</strong>
-                            <p class="text-muted mb-1 small">IF (CPU HIGH > 0.6 OR RAM HIGH > 0.6) AND Request LOW > 0.4 THEN Server = 5-7</p>
-                            <small class="text-secondary">Bobot: Ada bottleneck di resource tertentu meski traffic rendah</small>
+                            <p class="text-muted mb-1 small">IF (CPU HIGH > 0.5 OR RAM HIGH > 0.5) AND Request LOW > 0.4 THEN Server = 4.5-6</p>
+                            <small class="text-secondary">Bobot: Ada bottleneck di CPU/RAM tertentu meski traffic rendah, indikasi inefficiency atau memory leak</small>
                         </div>
                     </div>
                 </div>
@@ -375,7 +386,7 @@ include 'template/sidebar.php';
             </div>
         </div>
 
-        <div class="mt-3 p-3 bg-dark bg-opacity-15 rounded border-start border-dark border-5">
+        <div class="mt-3 p-3 bg-light bg-opacity-15 rounded border-start border-dark border-5">
             <h6 class="text-dark mb-2"><i class="bi bi-lightbulb-fill me-2"></i>Weighted Aggregation</h6>
             <p class="mb-2 small text-muted">Sistem menggunakan <strong>weighted geometric mean</strong> untuk menghindari bias terhadap satu variabel:</p>
             <code class="bg-light p-2 rounded d-block mb-2 small">Product = ∏(value^weight)</code>
@@ -457,9 +468,6 @@ include 'template/sidebar.php';
                     </ul>
                 </div>
 
-                <div class="alert border-2 border-dark bg-dark bg-opacity-10">
-                    <strong>💡 Catatan:</strong> Bobot dapat disesuaikan berdasarkan prioritas bisnis Anda. Jika ingin prioritaskan availability, tingkatkan weight error_rate.
-                </div>
             </div>
         </div>
     </div>

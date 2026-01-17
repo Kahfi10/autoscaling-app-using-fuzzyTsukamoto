@@ -76,9 +76,6 @@ if (isset($_POST['proses']) && $table_exists) {
 <!-- Panduan Pengisian -->
 <div class="alert alert-light border-primary mb-4 fade-in-up">
     <div class="d-flex align-items-start">
-        <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3 flex-shrink-0">
-            <i class="bi bi-lightbulb-fill text-primary fs-4"></i>
-        </div>
         <div class="flex-grow-1">
             <h5 class="alert-heading mb-3">
                 <i class="bi bi-info-circle me-2"></i>Panduan Pengisian Parameter
@@ -86,55 +83,55 @@ if (isset($_POST['proses']) && $table_exists) {
             <div class="row g-3 small">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <strong class="text-dark"><i class="bi bi-cpu me-1\"></i>📊 CPU Usage (%)</strong>
+                        <strong class="text-dark"><i class="bi bi-cpu me-1"></i>CPU Usage (%)</strong>
                         <p class="mb-1 text-dark small">Persentase penggunaan CPU server</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-dark bg-opacity-30">0-60%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-dark bg-opacity-50">60-80%</span> Sedang</li>
-                            <li><span class="badge bg-dark bg-opacity-80">80-100%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30 mb-1">0-60%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50 mb-1">60-80%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80 mb-1">80-100%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mb-3">
-                        <strong class="text-dark">💾 RAM Usage (%)</strong>
+                        <strong class="text-dark"><i class="bi bi-hdd me-1"></i>RAM Usage (%)</strong>
                         <p class="mb-1 text-dark small">Persentase penggunaan memori</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-dark bg-opacity-30">0-65%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-dark bg-opacity-50">65-85%</span> Sedang</li>
-                            <li><span class="badge bg-dark bg-opacity-80">85-100%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30 mb-1">0-65%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50 mb-1">65-85%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80 mb-1">85-100%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mb-2">
-                        <strong class="text-dark">🔄 Request/Detik</strong>
+                        <strong class="text-dark"><i class="bi bi-arrow-repeat me-1"></i>Request/Detik</strong>
                         <p class="mb-1 text-dark small">Jumlah request per detik (RPS)</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-dark bg-opacity-30">0-3500</span> Normal/Rendah</li>
-                            <li><span class="badge bg-dark bg-opacity-50">3500-6000</span> Sedang</li>
-                            <li><span class="badge bg-dark bg-opacity-80">>6000</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30 mb-1">0-3500</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50 mb-1">3500-6000</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80 mb-1">>6000</span> Tinggi</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <strong class="text-dark">⏱️ Response Time (ms)</strong>
+                        <strong class="text-dark"><i class="bi bi-clock-history me-1"></i>Response Time (ms)</strong>
                         <p class="mb-1 text-dark small">Waktu respons rata-rata sistem</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-dark bg-opacity-30">0-500ms</span> Cepat/Normal</li>
-                            <li><span class="badge bg-dark bg-opacity-50">500-1000ms</span> Sedang</li>
-                            <li><span class="badge bg-dark bg-opacity-80">>1000ms</span> Lambat</li>
+                            <li><span class="badge bg-dark bg-opacity-30 mb-1">0-500ms</span> Cepat/Normal</li>
+                            <li><span class="badge bg-dark bg-opacity-50 mb-1">500-1000ms</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80 mb-1">>1000ms</span> Lambat</li>
                         </ul>
                     </div>
                     <div class="mb-3">
-                        <strong class="text-dark">⚠️ Error Rate (%)</strong>
+                        <strong class="text-dark"><i class="bi bi-exclamation-triangle me-1"></i>Error Rate (%)</strong>
                         <p class="mb-1 text-dark small">Persentase tingkat error sistem</p>
                         <ul class="mb-0 ps-3">
-                            <li><span class="badge bg-dark bg-opacity-30">0-3%</span> Normal/Rendah</li>
-                            <li><span class="badge bg-dark bg-opacity-50">3-6%</span> Sedang</li>
-                            <li><span class="badge bg-dark bg-opacity-80">>6%</span> Tinggi</li>
+                            <li><span class="badge bg-dark bg-opacity-30 mb-1">0-3%</span> Normal/Rendah</li>
+                            <li><span class="badge bg-dark bg-opacity-50 mb-1">3-6%</span> Sedang</li>
+                            <li><span class="badge bg-dark bg-opacity-80 mb-1">>6%</span> Tinggi</li>
                         </ul>
                     </div>
                     <div class="mt-3 p-2 bg-light rounded">
                         <small>
-                            <strong>💡 Tips:</strong> Masukkan nilai sesuai dengan kondisi server real-time Anda.
+                            <strong>Tips:</strong> Masukkan nilai sesuai dengan kondisi server real-time Anda.
                             Sistem akan memberikan rekomendasi berdasarkan kombinasi semua parameter.
                         </small>
                     </div>
@@ -201,6 +198,43 @@ if (isset($_POST['proses']) && $table_exists) {
     <script>
         let processingTimeout = null;
 
+        // Bangun penjelasan keputusan berdasarkan nilai input
+        function buildReason(cpu, ram, req, rt, err, nilaiZ) {
+            const reasonsHigh = [];
+            const reasonsMed = [];
+
+            if (cpu >= 80) reasonsHigh.push(`CPU tinggi (${cpu}% ≥ 80%)`);
+            else if (cpu >= 60) reasonsMed.push(`CPU sedang (${cpu}% 60–80%)`);
+
+            if (ram >= 85) reasonsHigh.push(`RAM tinggi (${ram}% ≥ 85%)`);
+            else if (ram >= 65) reasonsMed.push(`RAM sedang (${ram}% 65–85%)`);
+
+            if (req >= 6000) reasonsHigh.push(`Traffic tinggi (${req} RPS ≥ 6000)`);
+            else if (req >= 3500) reasonsMed.push(`Traffic sedang (${req} RPS 3500–6000)`);
+
+            if (rt >= 1000) reasonsHigh.push(`Response time lambat (${rt} ms ≥ 1000 ms)`);
+            else if (rt >= 500) reasonsMed.push(`Response time sedang (${rt} ms 500–1000 ms)`);
+
+            if (err >= 6) reasonsHigh.push(`Error rate tinggi (${err}% ≥ 6%)`);
+            else if (err >= 3) reasonsMed.push(`Error rate sedang (${err}% 3–6%)`);
+
+            const perluTambah = nilaiZ > 0.5;
+
+            if (perluTambah) {
+                if (reasonsHigh.length) {
+                    return `Perlu tambah server karena ${reasonsHigh.join(', ')}.` +
+                        (reasonsMed.length ? ` Kondisi sedang: ${reasonsMed.join(', ')}.` : '');
+                }
+                if (reasonsMed.length) {
+                    return `Perlu tambah server karena beberapa metrik berada di level sedang: ${reasonsMed.join(', ')}.`;
+                }
+                return `Perlu tambah server berdasarkan hasil perhitungan fuzzy (nilai = ${Number(nilaiZ).toFixed(2)}).`;
+            }
+
+            // Kondisi optimal
+            return `Kondisi optimal karena sebagian besar metrik berada di level rendah/normal: CPU ${cpu}%, RAM ${ram}%, Request ${req} RPS, Response ${rt} ms, Error ${err}%.`;
+        }
+
         function resetButton(buttonId = 'submitBtn') {
             const btn = document.getElementById(buttonId);
             if (btn) {
@@ -227,6 +261,13 @@ if (isset($_POST['proses']) && $table_exists) {
             const form = document.getElementById('simulationForm');
             const formData = new FormData(form);
             formData.append('proses', '1');
+
+            // Ambil nilai input untuk penjelasan
+            const cpu = parseFloat(formData.get('cpu') || '0');
+            const ram = parseFloat(formData.get('ram') || '0');
+            const req = parseFloat(formData.get('req') || '0');
+            const rt  = parseFloat(formData.get('response_time') || '0');
+            const err = parseFloat(formData.get('error_rate') || '0');
             
             const btn = this;
             btn.disabled = true;
@@ -259,6 +300,10 @@ if (isset($_POST['proses']) && $table_exists) {
                                             ? '<i class="bi bi-exclamation-triangle-fill me-2"></i>Perlu Tambah Server' 
                                             : '<i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal'}
                                     </h4>
+                                </div>
+                                <div class="mt-3 p-3 bg-light rounded text-start">
+                                    <h6 class="mb-2"><i class="bi bi-chat-left-text me-2"></i>Alasan Keputusan</h6>
+                                    <p class="mb-0 small">${buildReason(cpu, ram, req, rt, err, data.nilai_z)}</p>
                                 </div>
                                 
                                 <!-- Kontribusi Parameter -->
@@ -316,6 +361,13 @@ if (isset($_POST['proses']) && $table_exists) {
             
             const form = document.getElementById('simulationForm');
             const formData = new FormData(form);
+
+            // Ambil nilai input untuk penjelasan
+            const cpu = parseFloat(formData.get('cpu') || '0');
+            const ram = parseFloat(formData.get('ram') || '0');
+            const req = parseFloat(formData.get('req') || '0');
+            const rt  = parseFloat(formData.get('response_time') || '0');
+            const err = parseFloat(formData.get('error_rate') || '0');
             
             const btn = this;
             btn.disabled = true;
@@ -348,6 +400,10 @@ if (isset($_POST['proses']) && $table_exists) {
                                             ? '<i class="bi bi-exclamation-triangle-fill me-2"></i>Perlu Tambah Server' 
                                             : '<i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal'}
                                     </h4>
+                                </div>
+                                <div class="mt-3 p-3 bg-light rounded text-start">
+                                    <h6 class="mb-2"><i class="bi bi-chat-left-text me-2"></i>Alasan Keputusan</h6>
+                                    <p class="mb-0 small">${buildReason(cpu, ram, req, rt, err, data.nilai_z)}</p>
                                 </div>
                                 
                                 <!-- Kontribusi Parameter -->
@@ -433,6 +489,32 @@ if (isset($_POST['proses']) && $table_exists) {
                                 <i class="bi bi-check-circle-fill me-2"></i>Kondisi Optimal
                             <?php endif; ?>
                         </h4>
+                    </div>
+                    <?php
+                        // Bangun penjelasan keputusan server-side
+                        $reasonsHigh = [];
+                        $reasonsMed  = [];
+                        if ($cpu >= 80) $reasonsHigh[] = "CPU tinggi ({$cpu}% ≥ 80%)"; elseif ($cpu >= 60) $reasonsMed[] = "CPU sedang ({$cpu}% 60–80%)";
+                        if ($ram >= 85) $reasonsHigh[] = "RAM tinggi ({$ram}% ≥ 85%)"; elseif ($ram >= 65) $reasonsMed[] = "RAM sedang ({$ram}% 65–85%)";
+                        if ($req >= 6000) $reasonsHigh[] = "Traffic tinggi ({$req} RPS ≥ 6000)"; elseif ($req >= 3500) $reasonsMed[] = "Traffic sedang ({$req} RPS 3500–6000)";
+                        if ($response_time >= 1000) $reasonsHigh[] = "Response time lambat ({$response_time} ms ≥ 1000 ms)"; elseif ($response_time >= 500) $reasonsMed[] = "Response time sedang ({$response_time} ms 500–1000 ms)";
+                        if ($error_rate >= 6) $reasonsHigh[] = "Error rate tinggi ({$error_rate}% ≥ 6%)"; elseif ($error_rate >= 3) $reasonsMed[] = "Error rate sedang ({$error_rate}% 3–6%)";
+                        if ($hasil > 0.5) {
+                            if (!empty($reasonsHigh)) {
+                                $reasonText = 'Perlu tambah server karena ' . implode(', ', $reasonsHigh) . '.';
+                                if (!empty($reasonsMed)) $reasonText .= ' Kondisi sedang: ' . implode(', ', $reasonsMed) . '.';
+                            } elseif (!empty($reasonsMed)) {
+                                $reasonText = 'Perlu tambah server karena beberapa metrik berada di level sedang: ' . implode(', ', $reasonsMed) . '.';
+                            } else {
+                                $reasonText = 'Perlu tambah server berdasarkan hasil perhitungan fuzzy (nilai = ' . number_format($hasil, 2) . ').';
+                            }
+                        } else {
+                            $reasonText = "Kondisi optimal karena sebagian besar metrik berada di level rendah/normal: CPU {$cpu}%, RAM {$ram}%, Request {$req} RPS, Response {$response_time} ms, Error {$error_rate}%.";
+                        }
+                    ?>
+                    <div class="mt-3 p-3 bg-light rounded text-start">
+                        <h6 class="mb-2"><i class="bi bi-chat-left-text me-2"></i>Alasan Keputusan</h6>
+                        <p class="mb-0 small"><?= $reasonText ?></p>
                     </div>
                     
                     <!-- Bobot Penentu -->

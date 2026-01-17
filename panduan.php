@@ -96,7 +96,7 @@ include 'template/sidebar.php';
                     </div>
                 </div>
 
-                <div class="mt-4 p-4 bg-secondary bg-opacity-15 rounded border border-2 border-dark">
+                <div class="mt-4 p-4 bg-light bg-opacity-15 rounded border border-2 border-dark">
                     <h6 class="mb-3 fw-bold text-dark"><i class="bi bi-gear-fill me-2"></i>Fitur Utama</h6>
                     <ul class="mb-0 small ps-3">
                         <li class="mb-2"><strong>Multi-variabel analysis</strong> (CPU, RAM, Request, RT, Error)</li>
@@ -131,7 +131,7 @@ include 'template/sidebar.php';
                                 <td><strong class="text-dark">CPU</strong></td>
                                 <td><code>0 - 100%</code></td>
                                 <td>
-                                    <span class="badge bg-secondary me-1">Aman (0-80)</span><br>
+                                    <span class="badge bg-secondary mb-1">Aman (0-80)</span><br>
                                     <span class="badge bg-dark">Beban (40-100)</span>
                                 </td>
                             </tr>
@@ -139,7 +139,7 @@ include 'template/sidebar.php';
                                 <td><strong class="text-dark">RAM</strong></td>
                                 <td><code>0 - 100%</code></td>
                                 <td>
-                                    <span class="badge bg-secondary me-1">Aman (0-70)</span><br>
+                                    <span class="badge bg-secondary mb-1">Aman (0-70)</span><br>
                                     <span class="badge bg-dark">Beban (30-100)</span>
                                 </td>
                             </tr>
@@ -147,7 +147,7 @@ include 'template/sidebar.php';
                                 <td><strong class="text-dark">Request</strong></td>
                                 <td><code>0 - 5000+</code></td>
                                 <td>
-                                    <span class="badge bg-secondary me-1">Sepi (0-4000)</span><br>
+                                    <span class="badge bg-secondary mb-1">Sepi (0-4000)</span><br>
                                     <span class="badge bg-dark">Padat (1000-5000)</span>
                                 </td>
                             </tr>
@@ -155,8 +155,8 @@ include 'template/sidebar.php';
                                 <td><strong class="text-dark">Response Time</strong></td>
                                 <td><code>0 - 3000+ ms</code></td>
                                 <td>
-                                    <span class="badge bg-secondary me-1">Cepat (0-500)</span><br>
-                                    <span class="badge bg-secondary me-1">Sedang (400-1500)</span><br>
+                                    <span class="badge bg-secondary mb-1">Cepat (0-500)</span><br>
+                                    <span class="badge bg-secondary mb-1">Sedang (400-1500)</span><br>
                                     <span class="badge bg-dark">Lambat (1200-2500)</span>
                                 </td>
                             </tr>
@@ -164,8 +164,8 @@ include 'template/sidebar.php';
                                 <td><strong class="text-dark">Error Rate</strong></td>
                                 <td><code>0 - 100%</code></td>
                                 <td>
-                                    <span class="badge bg-secondary me-1">Rendah (0-3)</span><br>
-                                    <span class="badge bg-secondary me-1">Sedang (2-8)</span><br>
+                                    <span class="badge bg-secondary mb-1">Rendah (0-3)</span><br>
+                                    <span class="badge bg-secondary mb-1">Sedang (2-8)</span><br>
                                     <span class="badge bg-dark">Tinggi (6-12)</span>
                                 </td>
                             </tr>
@@ -244,12 +244,6 @@ include 'template/sidebar.php';
                     <div class="col-md-8">
                         <h5 class="mb-2"><i class="bi bi-stars text-dark me-2"></i>Keunggulan Metode Fuzzy Tsukamoto</h5>
                         <p class="text-muted mb-0">Metode ini menggunakan inferensi fuzzy dengan fungsi keanggotaan monoton untuk menghasilkan nilai crisp yang akurat. Dengan weighted geometric aggregation, sistem dapat memberikan rekomendasi yang seimbang tanpa bias terhadap satu variabel tertentu.</p>
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <div class="bg-dark bg-opacity-10 rounded-3 p-4 d-inline-block">
-                            <i class="bi bi-graph-up-arrow text-dark" style="font-size: 3rem;"></i>
-                            <p class="mb-0 mt-2 fw-bold text-dark">Intelligent Scaling</p>
-                        </div>
                     </div>
                 </div>
             </div>

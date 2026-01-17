@@ -18,15 +18,15 @@ try {
             $html .= '<tbody>';
             
             foreach ($data as $i => $row) {
-                $html .= '<tr class="text-dark">';
-                $html .= '<td class="fw-bold">' . ($i + 1) . '</td>';
-                $html .= '<td class="fw-medium">' . number_format($row['cpu'], 1) . '%</td>';
-                $html .= '<td class="fw-medium">' . number_format($row['ram'], 1) . '%</td>';
-                $html .= '<td class="fw-medium">' . $row['req'] . '</td>';
-                $html .= '<td class="fw-medium">' . number_format($row['response_time'], 0) . 'ms</td>';
-                $html .= '<td class="fw-medium">' . number_format($row['error_rate'], 1) . '%</td>';
-                $html .= '<td><strong class="text-dark">' . number_format($row['hasil_z'], 2) . '</strong></td>';
-                $html .= '<td><span class="badge bg-dark">' . $row['keputusan'] . '</span></td>';
+                $html .= '<tr style="color: #000000 !important; background-color: #ffffff !important;">';
+                $html .= '<td class="fw-bold" style="color: #000000 !important;"><span style="color: #000000 !important;">' . ($i + 1) . '</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['cpu'], 1) . '%</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['ram'], 1) . '%</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . $row['req'] . '</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['response_time'], 0) . 'ms</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['error_rate'], 1) . '%</span></td>';
+                $html .= '<td style="color: #000000 !important;"><strong style="color: #000000 !important;">' . number_format($row['hasil_z'], 2) . '</strong></td>';
+                $html .= '<td><span class="badge bg-dark" style="color: #ffffff !important;">' . $row['keputusan'] . '</span></td>';
                 $html .= '</tr>';
             }
             
@@ -58,23 +58,23 @@ try {
             
             $html = '<div class="row">';
             $html .= '<div class="col-md-6">';
-            $html .= '<h6>Statistik CPU</h6>';
+            $html .= '<h6 style="color: #000000 !important;">Statistik CPU</h6>';
             $html .= '<div class="list-group list-group-sm">';
-            $html .= '<div class="list-group-item"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
-            $html .= '<div class="list-group-item"><strong>Min:</strong> ' . number_format($stats['min'], 1) . '%</div>';
-            $html .= '<div class="list-group-item"><strong>Max:</strong> ' . number_format($stats['max'], 1) . '%</div>';
-            $html .= '<div class="list-group-item"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Min:</strong> ' . number_format($stats['min'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Max:</strong> ' . number_format($stats['max'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 1) . '%</div>';
             $html .= '</div></div>';
             
             $html .= '<div class="col-md-6">';
-            $html .= '<h6>Distribusi Range</h6>';
+            $html .= '<h6 style="color: #000000 !important;">Distribusi Range</h6>';
             $html .= '<div class="list-group list-group-sm">';
             foreach ($ranges as $r) {
                 $percentage = ($r['count'] / $stats['total']) * 100;
-                $html .= '<div class="list-group-item">';
+                $html .= '<div class="list-group-item" style="color: #000000 !important;">';
                 $html .= '<div class="d-flex justify-content-between mb-1">';
-                $html .= '<span>' . $r['range'] . '</span>';
-                $html .= '<strong>' . $r['count'] . ' (' . number_format($percentage, 1) . '%)</strong>';
+                $html .= '<span style="color: #000000 !important;">' . $r['range'] . '</span>';
+                $html .= '<strong style="color: #000000 !important;">' . $r['count'] . ' (' . number_format($percentage, 1) . '%)</strong>';
                 $html .= '</div>';
                 $html .= '<div class="progress" style="height: 6px;">';
                 $html .= '<div class="progress-bar bg-success" style="width: ' . $percentage . '%"></div>';
@@ -91,19 +91,19 @@ try {
                 AVG(response_time) as avg
                 FROM riwayat")->fetch();
             
-            $html = '<h6>Statistik Response Time (ms)</h6>';
+            $html = '<h6 style="color: #000000 !important;">Statistik Response Time (ms)</h6>';
             $html .= '<div class="list-group">';
-            $html .= '<div class="list-group-item"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
-            $html .= '<div class="list-group-item"><strong>Min:</strong> ' . number_format($stats['min'], 0) . 'ms</div>';
-            $html .= '<div class="list-group-item"><strong>Max:</strong> ' . number_format($stats['max'], 0) . 'ms</div>';
-            $html .= '<div class="list-group-item"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 0) . 'ms</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Min:</strong> ' . number_format($stats['min'], 0) . 'ms</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Max:</strong> ' . number_format($stats['max'], 0) . 'ms</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 0) . 'ms</div>';
             $html .= '</div>';
             
             // Status kategori
-            $html .= '<h6 class="mt-3">Kategori Kecepatan</h6>';
-            $html .= '<div class="alert alert-success mb-2"><strong>Cepat (0-500ms):</strong> Response Time di bawah 500ms</div>';
-            $html .= '<div class="alert alert-warning mb-2"><strong>Sedang (500-1000ms):</strong> Response Time antara 500-1000ms</div>';
-            $html .= '<div class="alert alert-danger"><strong>Lambat (>1000ms):</strong> Response Time di atas 1000ms</div>';
+            $html .= '<h6 class="mt-3" style="color: #000000 !important;">Kategori Kecepatan</h6>';
+            $html .= '<div class="alert alert-success mb-2" style="color: #000000 !important;"><strong>Cepat (0-500ms):</strong> Response Time di bawah 500ms</div>';
+            $html .= '<div class="alert alert-warning mb-2" style="color: #000000 !important;"><strong>Sedang (500-1000ms):</strong> Response Time antara 500-1000ms</div>';
+            $html .= '<div class="alert alert-danger" style="color: #000000 !important;"><strong>Lambat (>1000ms):</strong> Response Time di atas 1000ms</div>';
             break;
             
         case 'error':
@@ -114,39 +114,39 @@ try {
                 AVG(error_rate) as avg
                 FROM riwayat")->fetch();
             
-            $html = '<h6>Statistik Error Rate (%)</h6>';
+            $html = '<h6 style="color: #000000 !important;">Statistik Error Rate (%)</h6>';
             $html .= '<div class="list-group">';
-            $html .= '<div class="list-group-item"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
-            $html .= '<div class="list-group-item"><strong>Min:</strong> ' . number_format($stats['min'], 1) . '%</div>';
-            $html .= '<div class="list-group-item"><strong>Max:</strong> ' . number_format($stats['max'], 1) . '%</div>';
-            $html .= '<div class="list-group-item"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Total Data:</strong> ' . $stats['total'] . '</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Min:</strong> ' . number_format($stats['min'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Max:</strong> ' . number_format($stats['max'], 1) . '%</div>';
+            $html .= '<div class="list-group-item" style="color: #000000 !important;"><strong>Rata-rata:</strong> ' . number_format($stats['avg'], 1) . '%</div>';
             $html .= '</div>';
             
             // Status kategori
-            $html .= '<h6 class="mt-3">Kategori Error</h6>';
-            $html .= '<div class="alert alert-success mb-2"><strong>Baik (0-3%):</strong> Error rate rendah</div>';
-            $html .= '<div class="alert alert-warning mb-2"><strong>Sedang (3-6%):</strong> Error rate moderat</div>';
-            $html .= '<div class="alert alert-danger"><strong>Tinggi (>6%):</strong> Error rate kritis</div>';
+            $html .= '<h6 class="mt-3" style="color: #000000 !important;">Kategori Error</h6>';
+            $html .= '<div class="alert alert-success mb-2" style="color: #000000 !important;"><strong>Baik (0-3%):</strong> Error rate rendah</div>';
+            $html .= '<div class="alert alert-warning mb-2" style="color: #000000 !important;"><strong>Sedang (3-6%):</strong> Error rate moderat</div>';
+            $html .= '<div class="alert alert-danger" style="color: #000000 !important;"><strong>Tinggi (>6%):</strong> Error rate kritis</div>';
             break;
             
         case 'alert':
             $data = $koneksi->query("SELECT id, cpu, ram, req, response_time, error_rate, hasil_z FROM riwayat WHERE keputusan = 'Tambah Server' ORDER BY id DESC LIMIT 100")->fetchAll();
             
-            $html = '<h6>Data yang Memerlukan Penambahan Server</h6>';
+            $html = '<h6 class="text-dark">Data yang Memerlukan Penambahan Server</h6>';
             $html .= '<div class="table-responsive">';
             $html .= '<table class="table table-sm table-hover">';
-            $html .= '<thead><tr><th>No</th><th>CPU</th><th>RAM</th><th>Request</th><th>Response</th><th>Error</th><th>Hasil Z</th></tr></thead>';
+            $html .= '<thead style="background: linear-gradient(135deg, #2a2a2a, #404040); color: #ffffff;"><tr><th>No</th><th>CPU</th><th>RAM</th><th>Request</th><th>Response</th><th>Error</th><th>Hasil Z</th></tr></thead>';
             $html .= '<tbody>';
             
             foreach ($data as $i => $row) {
-                $html .= '<tr class="bg-danger bg-opacity-10">';
-                $html .= '<td>' . ($i + 1) . '</td>';
-                $html .= '<td>' . number_format($row['cpu'], 1) . '%</td>';
-                $html .= '<td>' . number_format($row['ram'], 1) . '%</td>';
-                $html .= '<td>' . $row['req'] . '</td>';
-                $html .= '<td>' . number_format($row['response_time'], 0) . 'ms</td>';
-                $html .= '<td>' . number_format($row['error_rate'], 1) . '%</td>';
-                $html .= '<td><strong class="text-danger">' . number_format($row['hasil_z'], 2) . '</strong></td>';
+                $html .= '<tr style="color: #000000 !important; background-color: rgba(220, 38, 38, 0.1) !important;">';
+                $html .= '<td class="fw-bold" style="color: #000000 !important;"><span style="color: #000000 !important;">' . ($i + 1) . '</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['cpu'], 1) . '%</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['ram'], 1) . '%</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . $row['req'] . '</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['response_time'], 0) . 'ms</span></td>';
+                $html .= '<td class="fw-medium" style="color: #000000 !important;"><span style="color: #000000 !important;">' . number_format($row['error_rate'], 1) . '%</span></td>';
+                $html .= '<td style="color: #dc2626 !important;"><strong style="color: #dc2626 !important;">' . number_format($row['hasil_z'], 2) . '</strong></td>';
                 $html .= '</tr>';
             }
             

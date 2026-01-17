@@ -1,41 +1,91 @@
 </div> </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// Mobile Sidebar Toggle
-const sidebarToggle = document.getElementById('sidebarToggle');
-const sidebar = document.getElementById('sidebar');
-const mainContent = document.getElementById('mainContent');
-
-if (sidebarToggle) {
-    sidebarToggle.addEventListener('click', function() {
-        sidebar.classList.toggle('show');
+// Mobile Sidebar Toggle - Simplified & Fixed
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+    
+    if (!sidebarToggle || !sidebar) return; // Exit if elements don't exist
+    
+    // Create & manage overlay
+    let overlay = null;
+    
+    const getOrCreateOverlay = () => {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'sidebarOverlay';
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1025;display:none;cursor:pointer;';
+        document.body.appendChild(overlay);
+        return overlay;
+    };
+    
+    const closeSidebar = () => {
+        sidebar.classList.remove('show');
+        if (overlay) overlay.style.display = 'none';
+    };
+    
+    const openSidebar = () => {
+        sidebar.classList.add('show');
+        getOrCreateOverlay().style.display = 'block';
+    };
+    
+    // Toggle sidebar on button click
+    sidebarToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (sidebar.classList.contains('show')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
     });
     
-    // Close sidebar when clicking on a link
-    const sidebarLinks = sidebar.querySelectorAll('a');
+    // Close on overlay click
+    setTimeout(() => {
+        const ov = document.getElementById('sidebarOverlay');
+        if (ov) {
+            ov.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSidebar();
+            });
+        }
+    }, 100);
+    
+    // Close on sidebar link click
+    const sidebarLinks = sidebar.querySelectorAll('a[href]');
     sidebarLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            sidebar.classList.remove('show');
+        link.addEventListener('click', function(e) {
+            // Allow normal navigation
+            closeSidebar();
         });
     });
     
-    // Close sidebar when clicking outside (on content area)
-    mainContent.addEventListener('click', function() {
-        if (window.innerWidth < 992) {
-            sidebar.classList.remove('show');
-        }
-    });
+    // Close on content click (mobile only)
+    if (mainContent) {
+        mainContent.addEventListener('click', function(e) {
+            if (window.innerWidth < 992 && sidebar.classList.contains('show')) {
+                closeSidebar();
+            }
+        });
+    }
     
-    // Close sidebar on window resize if going back to desktop
+    // Reset on resize to desktop
     window.addEventListener('resize', function() {
         if (window.innerWidth >= 992) {
-            sidebar.classList.remove('show');
+            closeSidebar();
+            sidebar.classList.remove('show'); // Force remove
         }
     });
-}
+});
 
-// Smooth scroll behavior
-document.documentElement.style.scrollBehavior = 'smooth';
+// Disable smooth scroll di mobile untuk menghindari bug
+if (window.innerWidth < 768) {
+    document.documentElement.style.scrollBehavior = 'auto';
+} else {
+    document.documentElement.style.scrollBehavior = 'smooth';
+}
 
 // Initialize Bootstrap components
 const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
@@ -43,6 +93,12 @@ tooltips.forEach(el => new bootstrap.Tooltip(el));
 
 // Animated counter for stat cards
 function animateCounter(element, target, duration = 1000) {
+    if (window.innerWidth < 768) {
+        // Skip animasi di mobile
+        element.textContent = Math.floor(target);
+        return;
+    }
+    
     const start = 0;
     const increment = target / (duration / 16);
     let current = start;
@@ -59,54 +115,53 @@ function animateCounter(element, target, duration = 1000) {
 
 // Initialize counters on page load
 window.addEventListener('DOMContentLoaded', () => {
-    // Animate fade-in elements
+    // Animate fade-in elements (skip on mobile untuk performa)
+    const isMobile = window.innerWidth < 768;
     const fadeElements = document.querySelectorAll('.fade-in-up');
     fadeElements.forEach((el, idx) => {
-        setTimeout(() => {
+        if (isMobile) {
+            // Langsung tampilkan tanpa animasi di mobile
             el.style.opacity = '1';
             el.style.transform = 'translateY(0)';
-        }, 100 * idx);
-    });
-
-    // Animate stat numbers
-    const statNumbers = document.querySelectorAll('.stat-card .display-5');
-    statNumbers.forEach(el => {
-        const text = el.textContent.trim();
-        const num = parseFloat(text.replace(/[^0-9.]/g, ''));
-        if (!isNaN(num) && num > 0) {
-            el.textContent = '0';
+        } else {
             setTimeout(() => {
-                if (text.includes('%')) {
-                    animateCounter(el, num);
-                    const interval = setInterval(() => {
-                        if (parseFloat(el.textContent) >= num) {
-                            el.textContent = text;
-                            clearInterval(interval);
-                        }
-                    }, 10);
-                } else {
-                    animateCounter(el, num);
-                    const interval = setInterval(() => {
-                        if (parseFloat(el.textContent) >= num) {
-                            el.textContent = text;
-                            clearInterval(interval);
-                        }
-                    }, 10);
-                }
-            }, 300);
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 100 * idx);
         }
     });
 
-    // Add hover effect to table rows
-    const tableRows = document.querySelectorAll('.table tbody tr');
-    tableRows.forEach(row => {
-        row.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.01)';
+    // Animate stat numbers (skip di mobile)
+    if (window.innerWidth >= 768) {
+        const statNumbers = document.querySelectorAll('.stat-card .display-5');
+        statNumbers.forEach(el => {
+            const text = el.textContent.trim();
+            const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+            if (!isNaN(num) && num > 0) {
+                el.textContent = '0';
+                setTimeout(() => {
+                    animateCounter(el, num);
+                    // Set final text setelah animasi selesai
+                    setTimeout(() => {
+                        el.textContent = text;
+                    }, 1000);
+                }, 300);
+            }
         });
-        row.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
+    }
+
+    // Add hover effect to table rows (skip di mobile)
+    if (window.innerWidth >= 768) {
+        const tableRows = document.querySelectorAll('.table tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.01)';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
         });
-    });
+    }
 
     // Form validation feedback
     const forms = document.querySelectorAll('form');
@@ -134,49 +189,18 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Add loading state to buttons
-    const buttons = document.querySelectorAll('button[type="submit"]');
-    buttons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            if (this.form && this.form.checkValidity()) {
-                this.disabled = true;
-                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
-            }
-        });
-    });
-});
-
-// Smooth sidebar link transitions
-const sidebarLinks = document.querySelectorAll('.sidebar a');
-sidebarLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-        if (this.getAttribute('href').startsWith('#')) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+    // Clear ALL timers dan intervals saat page unload
+    window.addEventListener('beforeunload', () => {
+        // Clear all timeouts
+        let id = setTimeout(() => {}, 0);
+        while (id--) {
+            clearTimeout(id);
+            clearInterval(id);
         }
     });
 });
 
-// Add ripple effect to cards
-const cards = document.querySelectorAll('.card');
-cards.forEach(card => {
-    card.addEventListener('click', function(e) {
-        const ripple = document.createElement('span');
-        ripple.classList.add('ripple');
-        this.appendChild(ripple);
-        
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
-        ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
-        
-        setTimeout(() => ripple.remove(), 600);
-    });
-});
+// End of DOMContentLoaded
 </script>
 </body>
 </html>
